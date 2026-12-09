@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Eaprime1/lexicon/schema/lexemes.schema.json",
+  "title": "Lexicon master",
+  "type": "object",
+  "required": ["version", "stamp", "entries", "road", "notation"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "stamp": { "type": "string", "pattern": "^\\d{12}$" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "word",
+          "kind",
+          "latin",
+          "job",
+          "mark",
+          "status",
+          "parser",
+          "owner_only",
+          "scope",
+          "since",
+          "source"
+        ],
+        "properties": {
+          "word": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "name",
+              "action",
+              "modifier",
+              "nod",
+              "check-in",
+              "verb",
+              "seal-phrase",
+              "signum"
+            ]
+          },
+          "latin": { "type": "string", "minLength": 1 },
+          "job": { "type": "string", "minLength": 1 },
+          "mark": { "type": "string", "enum": ["L", "N", "P"] },
+          "status": {
+            "type": "string",
+            "enum": ["live", "words-only", "sibling"]
+          },
+          "parser": { "type": "boolean" },
+          "owner_only": { "type": "boolean" },
+          "scope": { "type": "string", "enum": ["global", "repo-local"] },
+          "since": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "road": {
+      "type": "object",
+      "required": ["sequence", "owner_only"],
+      "properties": {
+        "sequence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "owner_only": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "notation": {
+      "type": "object",
+      "required": ["call_sigil", "legacy_sigil", "generated_docs"],
+      "properties": {
+        "call_sigil": { "type": "string", "const": "^" },
+        "legacy_sigil": { "type": "string", "minLength": 1 },
+        "generated_docs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
