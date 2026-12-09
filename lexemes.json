@@ -619,7 +619,7 @@
   },
   "notation": {
     "call_sigil": "^",
-    "legacy_sigil": "@claude",
+    "legacy_sigil": "legacy at-sign form (Claude only)",
     "generated_docs": [
       "docs/glossary.md",
       "docs/quick-reference.txt"

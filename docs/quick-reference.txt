@@ -1,0 +1,80 @@
+GENERATED FROM lexemes.json. DO NOT HAND-EDIT.
+LATIN WORKFLOW QUICK REFERENCE
+version 1.0.0-candidate · custody stamp 202612090411
+------------------------------------------------------------
+
+HOW TO CALL
+  ^name cue words          one contributor
+  ^omnes cue words         every contributor, each from its own seat
+  ^cuncti cue words        the project as a whole. Read it first.
+  Start of a line; not in quotes or code. Names: claude chatgpt gemini perplexity unexusi custos omnes cuncti
+  Legacy form retained by the parser: legacy at-sign form (Claude only)
+
+ACTIONS (the work)
+  recensio               Review the work, find discrepancies, and fix findings.
+  probatio               The soft seal cue; the owner sets ready-for-oversight and the contributor states readiness.
+  lustratio              Optionally polish coherence, presentation, and provenance without changing scope.
+  judicium               Stop for a decision, give options and a recommendation, then wait for the owner.
+  novissimum             Close loose ends or carry them forward with a named owner and destination.
+  cursus                 Run the remaining applicable stages in order and record their results.
+  emenda                 Repair what oversight flagged and report each finding's outcome.
+  refice                 Rework beyond an amendment; follow an existing plan or write one first.
+  semina                 Write a handoff block so the work continues in a new conversation.
+  sustine                A reserved action that currently sets no label and does not stop the seal.
+  inspectio              The oversight observer's review: re-check claims, score M1 to M8, and report flags or inspected.
+  observatio             Names the observation record left by an inspectio review.
+  coniunctio             The owner's merge call, after gates are checked and any concern is ruled.
+
+MODIFIERS (the scope or tempo)
+  prima                  Orient and make no changes.
+  ultima                 Request the final stage without adding scope; does not itself mean merge.
+  suprema                Request an inspection-ready presentation; use sparingly.
+  extrema                Request an exhaustive audit or root-cause analysis when risk warrants it.
+  renovata               Refresh the current work on its present state; it may stand alone.
+  expeditus              Request a focused pass without lowering evidence or safety standards.
+  confirmanda            With emenda, mark an unverifiable claim unconfirmed or support it with evidence.
+  supplenda              With emenda, supply a missing step or name who it waits on.
+
+CHECK-IN CUES AND NODS
+  disponi                Ask whether a mission is open, in progress, or paused.
+  petitio                Submit a plan, intent, approach, and completion check; wait for the owner's nod.
+  placet                 The owner's nod on a GitHub mission issue; the seed says it changes the in-progress label.
+  annuit                 The owner's light nod on a Jira check-in; it permits work and sets nothing.
+  ratihabitio            The owner's full ratification for larger developments; not the default and not parser-read.
+
+VERBS (parser cues and maintenance commands)
+  finalize               Legacy manual seal cue, recognized by the parser as a verb.
+  check                  Custos maintenance command addressed with the custos seat.
+  concordance            Custos maintenance command addressed with the custos seat.
+  sync-labels            Custos maintenance command addressed with the custos seat.
+
+SEAL PHRASES
+  ultima probatio        The owner's final seal. It does not merge the pull request.
+
+SIGNUM MARKS (records, not calls)
+  signum                 Umbrella name for project marks: records that say what was checked about work and by whom.
+  Quill                  Records provenance: where work came from and who carried it.
+  Claim Mark             Records occupancy: the work is taken.
+  Validation Mark        Records which named checks were run and passed.
+  Witness Mark           Records that someone read a document; skimming is a reference, not a witness.
+  Integrity Mark         Records that bytes match the sealed version, using a hash.
+  Reference Mark         Records that a document was intentionally referenced; this is not built.
+
+THE ROAD
+  recensio  >  ultima recensio  >  probatio  >  inspectio  >  emenda  >  ultima probatio  >  coniunctio
+
+OWNER ONLY
+  probatio
+  ultima probatio
+  coniunctio
+
+WORDS NOT READ BY THE SEEDED PARSER
+  inspectio
+  observatio
+  coniunctio
+  annuit
+  ratihabitio
+
+REMEMBER
+  A call is a mode, not a keyword.
+  A contributor never seals and never merges.
