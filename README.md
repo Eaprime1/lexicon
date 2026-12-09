@@ -1,0 +1,2 @@
+# lexicon
+lexeme domus
