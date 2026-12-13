@@ -146,7 +146,6 @@ function glossary(master) {
 }
 
 function quickReference(master) {
-  const names = entriesOf(master, 'name').map((entry) => entry.word).join(' ');
   const lines = [
     'GENERATED FROM lexemes.json. DO NOT HAND-EDIT.',
     'LATIN WORKFLOW QUICK REFERENCE',
