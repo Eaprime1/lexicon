@@ -83,6 +83,7 @@ function validateMaster() {
   const master = readJson(masterPath);
   const errors = [];
   validate(schema, master, '$', errors);
+  if (errors.length) return failed(errors);
 
   const words = master.entries.map((entry) => entry.word.toLowerCase());
   if (new Set(words).size !== words.length) errors.push('$.entries: words must be unique, ignoring case');
@@ -91,11 +92,20 @@ function validateMaster() {
       errors.push(`$.entries[${index}].parser: must match the seeded cue parser`);
     }
   });
-  if (errors.length) {
-    console.error(`Lexicon validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
-    return null;
+  const known = new Set(words);
+  for (const [field, list] of [['sequence', master.road.sequence], ['owner_only', master.road.owner_only]]) {
+    list.forEach((word, index) => {
+      if (!known.has(word.toLowerCase())) errors.push(`$.road.${field}[${index}]: "${word}" has no entry`);
+    });
   }
+  if (errors.length) return failed(errors);
   return master;
+}
+
+// Print the validation errors and return null, so --check exits cleanly on a bad master.
+function failed(errors) {
+  console.error(`Lexicon validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
+  return null;
 }
 
 function entriesOf(master, kind) {
