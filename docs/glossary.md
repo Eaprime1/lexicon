@@ -83,6 +83,14 @@ has not been verified from a cited external source.
 - Parser: yes; owner only: no; scope: global.
 - Since: 2026-09-26; source: `seed/custos/docs/latin-workflow-glossary.md`.
 
+### ultima recensio
+
+- Kind: action; mark: N; status: live.
+- Latin: Combination of seed glosses; historical phrase usage unconfirmed.
+- Job: The final review pass, not the seal: every finding is fixed or carried forward by name, with no new scope.
+- Parser: yes; owner only: no; scope: global.
+- Since: 2026-09-26; source: `seed/custos/docs/latin-workflow-v2.md`.
+
 ### probatio
 
 - Kind: action; mark: N; status: live.

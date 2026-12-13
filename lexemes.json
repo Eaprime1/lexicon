@@ -120,6 +120,19 @@
       "source": "seed/custos/docs/latin-workflow-glossary.md"
     },
     {
+      "word": "ultima recensio",
+      "kind": "action",
+      "latin": "Combination of seed glosses; historical phrase usage unconfirmed.",
+      "job": "The final review pass, not the seal: every finding is fixed or carried forward by name, with no new scope.",
+      "mark": "N",
+      "status": "live",
+      "parser": true,
+      "owner_only": false,
+      "scope": "global",
+      "since": "2026-09-26",
+      "source": "seed/custos/docs/latin-workflow-v2.md"
+    },
+    {
       "word": "probatio",
       "kind": "action",
       "latin": "Examination or testing of proof; dictionary sense unconfirmed.",

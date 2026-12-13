@@ -14,6 +14,7 @@ HOW TO CALL
 
 ACTIONS (the work)
   recensio               Review the work, find discrepancies, and fix findings.
+  ultima recensio        The final review pass, not the seal: every finding is fixed or carried forward by name, with no new scope.
   probatio               The soft seal cue; the owner sets ready-for-oversight and the contributor states readiness.
   lustratio              Optionally polish coherence, presentation, and provenance without changing scope.
   judicium               Stop for a decision, give options and a recommendation, then wait for the owner.
