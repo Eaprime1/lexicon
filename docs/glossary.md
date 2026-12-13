@@ -176,7 +176,7 @@ has not been verified from a cited external source.
 - Kind: action; mark: N; status: words-only.
 - Latin: Watching or observation; historical equivalence unconfirmed.
 - Job: Names the observation record left by an inspectio review.
-- Parser: no; owner only: no; scope: global.
+- Parser: yes; owner only: no; scope: global.
 - Since: 2026-11-12; source: `seed/custos/docs/latin-workflow-v2.md`.
 
 ### coniunctio
@@ -191,8 +191,8 @@ has not been verified from a cited external source.
 
 - Kind: action; mark: N; status: live.
 - Latin: Seal; Latin sigillum. Project sense ruled by the owner.
-- Job: The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557; the seed copy here predates that. The seal itself stays manual for now.
-- Parser: no; owner only: yes; scope: global.
+- Job: The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557. The seal itself stays manual until custos #560 merges (^^^sigillum, or finalize alone on its own line).
+- Parser: yes; owner only: yes; scope: global.
 - Since: 2026-12-13; source: `custos .github/scripts/cue-parser.js (#557)`.
 
 ## Modifiers

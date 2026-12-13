@@ -73,9 +73,8 @@ function parserReads(entry) {
   if (entry.kind === 'name') return parser.DEFAULT_NAMES.includes(word);
 
   const words = word.split(/\s+/);
-  return words.every((item) => (
-    parser.ACTIONS.includes(item) || parser.MODIFIERS.includes(item) || parser.VERBS.includes(item)
-  ));
+  const known = [...parser.ACTIONS, ...parser.MODIFIERS, ...parser.VERBS, ...(parser.TRIGGERS || [])];
+  return words.every((item) => known.includes(item));
 }
 
 function validateMaster() {

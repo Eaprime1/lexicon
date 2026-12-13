@@ -27,7 +27,7 @@ ACTIONS (the work)
   inspectio              The oversight observer's review: re-check claims, score M1 to M8, and report flags or inspected.
   observatio             Names the observation record left by an inspectio review.
   coniunctio             The owner's merge call, after gates are checked and any concern is ruled.
-  sigillum               The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557; the seed copy here predates that. The seal itself stays manual for now.
+  sigillum               The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557. The seal itself stays manual until custos #560 merges (^^^sigillum, or finalize alone on its own line).
 
 MODIFIERS (the scope or tempo)
   prima                  Orient and make no changes.
@@ -78,11 +78,9 @@ OLD CARET NAMES (dated markers, not live names)
 
 WORDS NOT READ BY THE SEEDED PARSER
   inspectio
-  observatio
   coniunctio
   annuit
   ratihabitio
-  sigillum
 
 REMEMBER
   A call is a mode, not a keyword.
