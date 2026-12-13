@@ -76,7 +76,8 @@
             "enum": [
               "live",
               "words-only",
-              "sibling"
+              "sibling",
+              "marker"
             ]
           },
           "parser": {

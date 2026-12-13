@@ -71,6 +71,10 @@ OWNER ONLY
   ultima probatio
   coniunctio
 
+OLD CARET NAMES (dated markers, not live names)
+  unexusi custos omnes cuncti
+  ^^^ itself means everyone now; name a seat last to assign the work.
+
 WORDS NOT READ BY THE SEEDED PARSER
   inspectio
   observatio

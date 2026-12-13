@@ -184,6 +184,13 @@ function quickReference(master) {
   lines.push('OWNER ONLY');
   for (const word of master.road.owner_only) lines.push(`  ${word}`);
   lines.push('');
+  const markers = master.entries.filter((entry) => entry.status === 'marker');
+  if (markers.length) {
+    lines.push('OLD CARET NAMES (dated markers, not live names)');
+    lines.push(`  ${markers.map((entry) => entry.word).join(' ')}`);
+    lines.push(`  ${master.notation.call_sigil} itself means everyone now; name a seat last to assign the work.`);
+    lines.push('');
+  }
   const wordsOnly = master.entries.filter((entry) => !entry.parser && entry.status !== 'sibling');
   if (wordsOnly.length) {
     lines.push('WORDS NOT READ BY THE SEEDED PARSER');

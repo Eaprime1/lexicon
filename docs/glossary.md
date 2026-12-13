@@ -43,33 +43,33 @@ has not been verified from a cited external source.
 
 ### unexusi
 
-- Kind: name; mark: N; status: live.
+- Kind: name; mark: N; status: marker.
 - Latin: Unconfirmed; parser identity, not a Latin lexeme.
-- Job: Names the Unexusi contributor seat in caret calls.
+- Job: Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Names the Unexusi contributor seat in caret calls.
 - Parser: yes; owner only: no; scope: global.
 - Since: 2026-12-09; source: `seed/custos/.github/scripts/cue-parser.js`.
 
 ### custos
 
-- Kind: name; mark: N; status: live.
+- Kind: name; mark: N; status: marker.
 - Latin: Unconfirmed as a parser identity; the seed uses it as a navigo name.
-- Job: Addresses the custos seat in caret calls.
+- Job: Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Addresses the custos seat in caret calls.
 - Parser: yes; owner only: no; scope: global.
 - Since: 2026-12-09; source: `seed/custos/.github/scripts/cue-parser.js`.
 
 ### omnes
 
-- Kind: name; mark: N; status: live.
+- Kind: name; mark: N; status: marker.
 - Latin: Unconfirmed; parser identity, not a Latin lexeme.
-- Job: Addresses every contributor, each from its own seat.
+- Job: Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Addresses every contributor, each from its own seat.
 - Parser: yes; owner only: no; scope: global.
 - Since: 2026-12-09; source: `seed/custos/.github/scripts/cue-parser.js`.
 
 ### cuncti
 
-- Kind: name; mark: N; status: live.
+- Kind: name; mark: N; status: marker.
 - Latin: Unconfirmed; parser identity, not a Latin lexeme.
-- Job: Requests a project-wide read before adding an individual view.
+- Job: Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Requests a project-wide read before adding an individual view.
 - Parser: yes; owner only: no; scope: global.
 - Since: 2026-12-09; source: `seed/custos/.github/scripts/cue-parser.js`.
 

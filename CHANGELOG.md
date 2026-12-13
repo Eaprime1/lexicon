@@ -8,3 +8,5 @@
   vocabulary choices under `proposals/`.
 - Add a standard-library build/check script and pull-request check workflow.
 - Move the call form to `^^^<trigger> [modifiers] [name]` (custos #557) and add `sigillum` as the seal word.
+- Keep the old caret names `omnes`, `cuncti`, `unexusi` and `custos` as dated markers of the old
+  form, not live names (owner's ruling, Dec 12 2026).
