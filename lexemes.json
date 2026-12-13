@@ -292,7 +292,7 @@
       "word": "ultima",
       "kind": "modifier",
       "latin": "The seed glosses this as final; historical usage unconfirmed.",
-      "job": "Request the final stage without adding scope; does not itself mean merge.",
+      "job": "Request the final stage without adding scope; does not itself mean merge. In a ^^^ call: the final pass, only the changes the work needs, no new development.",
       "mark": "N",
       "status": "live",
       "parser": true,
@@ -510,6 +510,19 @@
       "source": "seed/custos/docs/latin-workflow-v2.md"
     },
     {
+      "word": "sigillum",
+      "kind": "action",
+      "latin": "Seal; Latin sigillum. Project sense ruled by the owner.",
+      "job": "The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557; the seed copy here predates that. The seal itself stays manual for now.",
+      "mark": "N",
+      "status": "live",
+      "parser": false,
+      "owner_only": true,
+      "scope": "global",
+      "since": "2026-12-13",
+      "source": "custos .github/scripts/cue-parser.js (#557)"
+    },
+    {
       "word": "signum",
       "kind": "signum",
       "latin": "The seed glosses this as sign, mark, or seal; dictionary source unconfirmed.",
@@ -618,7 +631,21 @@
     ]
   },
   "notation": {
-    "call_sigil": "^",
+    "call_sigil": "^^^",
+    "call_form": "^^^<trigger> [modifiers] [name]; ^^^ is omnes; a plain name last assigns the work, no @",
+    "triggers": [
+      "probatio",
+      "renovata",
+      "sigillum",
+      "recensio",
+      "observatio"
+    ],
+    "seats": [
+      "claude",
+      "gemini",
+      "chatgpt",
+      "perplexity"
+    ],
     "legacy_sigil": "legacy at-sign form (Claude only)",
     "generated_docs": [
       "docs/glossary.md",

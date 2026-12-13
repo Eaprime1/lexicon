@@ -4,10 +4,12 @@ version 1.0.0-candidate · custody stamp 202612090411
 ------------------------------------------------------------
 
 HOW TO CALL
-  ^name cue words          one contributor
-  ^omnes cue words         every contributor, each from its own seat
-  ^cuncti cue words        the project as a whole. Read it first.
-  Start of a line; not in quotes or code. Names: claude chatgpt gemini perplexity unexusi custos omnes cuncti
+  ^^^<trigger> [modifiers] [name]; ^^^ is omnes; a plain name last assigns the work, no @
+  ^^^probatio                     everyone
+  ^^^probatio claude              one contributor, named last
+  ^^^observatio ultima claude     modifiers sit between the word and the name
+  Triggers: probatio renovata sigillum recensio observatio. Names: claude gemini chatgpt perplexity
+  Start of a line; not in quotes or code. One, two or four carets are not a call.
   Legacy form retained by the parser: legacy at-sign form (Claude only)
 
 ACTIONS (the work)
@@ -24,10 +26,11 @@ ACTIONS (the work)
   inspectio              The oversight observer's review: re-check claims, score M1 to M8, and report flags or inspected.
   observatio             Names the observation record left by an inspectio review.
   coniunctio             The owner's merge call, after gates are checked and any concern is ruled.
+  sigillum               The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557; the seed copy here predates that. The seal itself stays manual for now.
 
 MODIFIERS (the scope or tempo)
   prima                  Orient and make no changes.
-  ultima                 Request the final stage without adding scope; does not itself mean merge.
+  ultima                 Request the final stage without adding scope; does not itself mean merge. In a ^^^ call: the final pass, only the changes the work needs, no new development.
   suprema                Request an inspection-ready presentation; use sparingly.
   extrema                Request an exhaustive audit or root-cause analysis when risk warrants it.
   renovata               Refresh the current work on its present state; it may stand alone.
@@ -74,6 +77,7 @@ WORDS NOT READ BY THE SEEDED PARSER
   coniunctio
   annuit
   ratihabitio
+  sigillum
 
 REMEMBER
   A call is a mode, not a keyword.

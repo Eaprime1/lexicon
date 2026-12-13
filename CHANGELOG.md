@@ -7,3 +7,4 @@
 - Preserve the Signum source as a sibling document and record unresolved
   vocabulary choices under `proposals/`.
 - Add a standard-library build/check script and pull-request check workflow.
+- Move the call form to `^^^<trigger> [modifiers] [name]` (custos #557) and add `sigillum` as the seal word.

@@ -1,6 +1,6 @@
 # Check and seal terminology
 
-**Status:** proposal; no replacement is adopted.
+**Status:** ruled by the owner, Dec 2026: `sigillum` is the seal word; the owner seals after `probatio`. Entered in `lexemes.json` 202612122032. Kept here as the record.
 **Source:** first-master task decision list.
 
 ## Judicium

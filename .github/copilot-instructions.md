@@ -37,9 +37,11 @@ against this master.
 - Do not write `@claude`, `@gemini`, `@chatgpt`, `@perplexity` or any
   `@name` for an AI seat in issues, PRs, commits or docs. Those are real
   GitHub accounts and get notified. Write the seat name in backticks instead.
-- A call is a line that starts with `^name`, `^omnes` or `^cuncti` followed
-  by cue words. A call is a mode, not a keyword: read the whole request
-  before acting. Calls inside quotes, code or examples are not calls.
+- A call is a line that starts with `^^^` and a trigger word, then any
+  modifiers, then at most one name (`^^^probatio`, `^^^observatio ultima
+  claude`). `^^^` means everyone; a name last assigns the work. A call is a
+  mode, not a keyword: read the whole request before acting. Calls inside
+  quotes, code or examples are not calls.
 - Only the owner seals (`ultima probatio`) and merges (`coniunctio`). You
   never seal, never merge, and never tag a release.
 
