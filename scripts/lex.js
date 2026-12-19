@@ -13,6 +13,7 @@ const USAGE = [
   '       lex <word>           one word (several words for a phrase: lex ultima probatio)',
   '       lex road             the road of a pull request',
   '       lex /<text>          search words, Latin senses and jobs',
+  '       lex -i               the interactive screen (q quits)',
   '       lex --help           this help',
 ].join('\n');
 
@@ -46,12 +47,12 @@ function suggestions(master, query) {
     });
 }
 
-function wrap(text, indent) {
+function wrap(text, indent, width = WIDTH) {
   const words = text.split(/\s+/).filter(Boolean);
   const lines = [];
   let line = '';
   for (const word of words) {
-    if (line && indent.length + line.length + 1 + word.length > WIDTH) {
+    if (line && indent.length + line.length + 1 + word.length > width) {
       lines.push(line);
       line = word;
     } else {
@@ -62,26 +63,26 @@ function wrap(text, indent) {
   return lines.map((item, index) => (index === 0 ? item : indent + item)).join('\n');
 }
 
-function field(label, value) {
+function field(label, value, width = WIDTH) {
   const indent = ' '.repeat(10);
-  return `${`${label}:`.padEnd(10)}${wrap(value, indent)}`;
+  return `${`${label}:`.padEnd(10)}${wrap(value, indent, width)}`;
 }
 
-function formatEntry(master, entry) {
+function formatEntry(master, entry, width = WIDTH) {
   const step = master.road.sequence.findIndex((word) => normalize(word) === normalize(entry.word));
   const ownerOnly =
     entry.owner_only || master.road.owner_only.some((word) => normalize(word) === normalize(entry.word));
   const lines = [
     `${entry.word}  [${entry.mark}]  ${entry.kind}`,
     '',
-    field('Latin', entry.latin),
-    field('Job', entry.job),
-    field('Who', ownerOnly ? 'owner only' : 'any seat'),
-    field('Status', entry.status),
-    field('Parser', entry.parser ? 'reads it' : 'does not read it (words only)'),
+    field('Latin', entry.latin, width),
+    field('Job', entry.job, width),
+    field('Who', ownerOnly ? 'owner only' : 'any seat', width),
+    field('Status', entry.status, width),
+    field('Parser', entry.parser ? 'reads it' : 'does not read it (words only)', width),
   ];
-  if (step >= 0) lines.push(field('Road', `step ${step + 1} of ${master.road.sequence.length}`));
-  lines.push(field('Since', entry.since), field('Source', entry.source));
+  if (step >= 0) lines.push(field('Road', `step ${step + 1} of ${master.road.sequence.length}`, width));
+  lines.push(field('Since', entry.since, width), field('Source', entry.source, width));
   return `${lines.join('\n')}\n`;
 }
 
@@ -130,7 +131,16 @@ function run(args, master) {
 }
 
 function main() {
-  const result = run(process.argv.slice(2), readJson(masterPath));
+  const args = process.argv.slice(2);
+  const master = readJson(masterPath);
+  if (args.length === 1 && ['-i', '--interactive'].includes(args[0])) {
+    // Loaded here, not at the top, because lex-screen.js requires this file.
+    require('./lex-screen.js').start(master).then((code) => {
+      process.exitCode = code;
+    });
+    return;
+  }
+  const result = run(args, master);
   if (result.out) process.stdout.write(result.out);
   if (result.err) process.stderr.write(result.err);
   process.exitCode = result.code;
