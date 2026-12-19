@@ -19,10 +19,14 @@ It writes nothing and needs only Node.js.
   A phrase works too: `node scripts/lex.js ultima probatio`.
 - `node scripts/lex.js road` shows the road of a pull request in order.
 - `node scripts/lex.js /seal` searches words, Latin senses and jobs.
+- `node scripts/lex.js -i` opens the interactive screen: the road and the
+  word groups on the left, the chosen word on the right. Arrow keys or `j`
+  and `k` move, `/` searches, `r` goes back to the road, `q` quits.
 
 To type just `lex`, add an alias such as
 `alias lex='node ~/lexicon/scripts/lex.js'` to your shell profile, with the
-path to your clone. Tests: `node --test scripts/lex.test.js`.
+path to your clone. Tests:
+`node --test scripts/lex.test.js scripts/lex-screen.test.js`.
 
 ## Build and check
 
