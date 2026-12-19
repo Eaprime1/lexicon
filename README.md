@@ -7,6 +7,23 @@ and seal phrases, alongside its sibling Signum marks.
 marked as generated are carbonites: checked copies built from that master.
 The origin records from custos live under `seed/custos/` and are read-only.
 
+## Look up a word: `lex`
+
+`scripts/lex.js` reads `lexemes.json` directly and prints to the terminal.
+It writes nothing and needs only Node.js.
+
+- `node scripts/lex.js` prints the whole card (the same text as the quick
+  reference).
+- `node scripts/lex.js probatio` shows one word: Latin sense, job, who may
+  call it, whether the parser reads it, its step on the road, and its source.
+  A phrase works too: `node scripts/lex.js ultima probatio`.
+- `node scripts/lex.js road` shows the road of a pull request in order.
+- `node scripts/lex.js /seal` searches words, Latin senses and jobs.
+
+To type just `lex`, add an alias such as
+`alias lex='node ~/lexicon/scripts/lex.js'` to your shell profile, with the
+path to your clone. Tests: `node --test scripts/lex.test.js`.
+
 ## Build and check
 
 The build uses only the Node.js standard library:

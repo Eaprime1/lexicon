@@ -18,3 +18,4 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/build.js --check
+      - run: node --test scripts/lex.test.js
