@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `lex`, a read-only terminal lookup for the master: the whole card, one word,
+  the road, and search (lex mission, PR 1). `scripts/build.js` now exports its helpers.
 - Add the seed-derived lexeme master, schema, generated glossary and quick
   reference.
 - Preserve the Signum source as a sibling document and record unresolved

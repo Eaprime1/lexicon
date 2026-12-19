@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+'use strict';
+
+// lex: look up words in the lexicon master from a terminal.
+// Reads lexemes.json directly, so what it prints can never drift from the master.
+// Read-only: it writes nothing. Node.js standard library only.
+
+const { readJson, quickReference, masterPath } = require('./build.js');
+
+const WIDTH = 72;
+const USAGE = [
+  'Usage: lex                  the whole card',
+  '       lex <word>           one word (several words for a phrase: lex ultima probatio)',
+  '       lex road             the road of a pull request',
+  '       lex /<text>          search words, Latin senses and jobs',
+  '       lex --help           this help',
+].join('\n');
+
+function normalize(text) {
+  return text.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function findEntry(master, query) {
+  const wanted = normalize(query);
+  return master.entries.find((entry) => normalize(entry.word) === wanted) || null;
+}
+
+function search(master, text) {
+  const wanted = normalize(text);
+  if (!wanted) return [];
+  return master.entries.filter((entry) =>
+    [entry.word, entry.latin, entry.job].some((field) => normalize(field).includes(wanted)),
+  );
+}
+
+// Near misses for an unknown word: same start, or the query inside the word.
+function suggestions(master, query) {
+  const wanted = normalize(query);
+  if (!wanted) return [];
+  const head = wanted.slice(0, 3);
+  return master.entries
+    .map((entry) => entry.word)
+    .filter((word) => {
+      const lower = word.toLowerCase();
+      return lower.startsWith(head) || lower.includes(wanted) || wanted.includes(lower);
+    });
+}
+
+function wrap(text, indent) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    if (line && indent.length + line.length + 1 + word.length > WIDTH) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.map((item, index) => (index === 0 ? item : indent + item)).join('\n');
+}
+
+function field(label, value) {
+  const indent = ' '.repeat(10);
+  return `${`${label}:`.padEnd(10)}${wrap(value, indent)}`;
+}
+
+function formatEntry(master, entry) {
+  const step = master.road.sequence.findIndex((word) => normalize(word) === normalize(entry.word));
+  const ownerOnly =
+    entry.owner_only || master.road.owner_only.some((word) => normalize(word) === normalize(entry.word));
+  const lines = [
+    `${entry.word}  [${entry.mark}]  ${entry.kind}`,
+    '',
+    field('Latin', entry.latin),
+    field('Job', entry.job),
+    field('Who', ownerOnly ? 'owner only' : 'any seat'),
+    field('Status', entry.status),
+    field('Parser', entry.parser ? 'reads it' : 'does not read it (words only)'),
+  ];
+  if (step >= 0) lines.push(field('Road', `step ${step + 1} of ${master.road.sequence.length}`));
+  lines.push(field('Since', entry.since), field('Source', entry.source));
+  return `${lines.join('\n')}\n`;
+}
+
+function formatRoad(master) {
+  const owner = new Set(master.road.owner_only.map(normalize));
+  const lines = ['THE ROAD', ''];
+  master.road.sequence.forEach((word, index) => {
+    const entry = findEntry(master, word);
+    const who = owner.has(normalize(word)) ? 'owner' : 'seat ';
+    const job = entry ? entry.job : '(no entry in the master)';
+    const label = `${String(index + 1).padStart(2)}. ${word.padEnd(17)}${who}  `;
+    lines.push(label + wrap(job, ' '.repeat(label.length)));
+  });
+  lines.push('', `master ${master.version} · custody stamp ${master.stamp}`);
+  return `${lines.join('\n')}\n`;
+}
+
+function formatSearch(master, text) {
+  const found = search(master, text);
+  if (!found.length) return { out: '', err: `No word, Latin sense or job contains "${text}".\n`, code: 1 };
+  const width = Math.max(...found.map((entry) => entry.word.length)) + 2;
+  const lines = found.map((entry) => {
+    const label = `${entry.word.padEnd(width)}`;
+    return label + wrap(entry.job, ' '.repeat(label.length));
+  });
+  return { out: `${lines.join('\n')}\n`, err: '', code: 0 };
+}
+
+// Turn arguments into { out, err, code } without touching the terminal, so it can be tested.
+function run(args, master) {
+  if (args.length === 1 && ['--help', '-h', 'help'].includes(args[0])) return { out: `${USAGE}\n`, err: '', code: 0 };
+  if (!args.length) return { out: quickReference(master), err: '', code: 0 };
+
+  const query = args.join(' ');
+  if (query.startsWith('/')) return formatSearch(master, query.slice(1));
+
+  // A real word always wins over a mode name.
+  const entry = findEntry(master, query);
+  if (entry) return { out: formatEntry(master, entry), err: '', code: 0 };
+  if (normalize(query) === 'road') return { out: formatRoad(master), err: '', code: 0 };
+  if (query.startsWith('-')) return { out: '', err: `Unknown option ${query}.\n${USAGE}\n`, code: 2 };
+
+  const near = suggestions(master, query);
+  const hint = near.length ? ` Did you mean: ${near.join(', ')}?` : ' Try lex /<text> to search.';
+  return { out: '', err: `"${query}" is not in the master.${hint}\n`, code: 1 };
+}
+
+function main() {
+  const result = run(process.argv.slice(2), readJson(masterPath));
+  if (result.out) process.stdout.write(result.out);
+  if (result.err) process.stderr.write(result.err);
+  process.exitCode = result.code;
+}
+
+module.exports = { run, findEntry, search, suggestions, formatEntry, formatRoad };
+
+if (require.main === module) main();
