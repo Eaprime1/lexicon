@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `lex drift <path>`: compare a carbonite copy with the master and list what
+  differs, exiting 1 on drift (lex mission, PR 3).
 - Add `lex -i`, the interactive screen: word list and chosen word side by side, with
   search (lex mission, PR 2).
 - Add `lex`, a read-only terminal lookup for the master: the whole card, one word,

@@ -22,11 +22,16 @@ It writes nothing and needs only Node.js.
 - `node scripts/lex.js -i` opens the interactive screen: the road and the
   word groups on the left, the chosen word on the right. Arrow keys or `j`
   and `k` move, `/` searches, `r` goes back to the road, `q` quits.
+- `node scripts/lex.js drift <path>` compares a copy with the master and lists
+  what differs: a copy of `lexemes.json` (missing, extra or changed words), a
+  copy of a generated document (the lines that differ), or any other text file
+  (master words it never mentions). It exits 1 when it finds drift, so other
+  repositories can run it in their checks.
 
 To type just `lex`, add an alias such as
 `alias lex='node ~/lexicon/scripts/lex.js'` to your shell profile, with the
 path to your clone. Tests:
-`node --test scripts/lex.test.js scripts/lex-screen.test.js`.
+`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js`.
 
 ## Build and check
 

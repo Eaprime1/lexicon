@@ -5,6 +5,7 @@
 // Reads lexemes.json directly, so what it prints can never drift from the master.
 // Read-only: it writes nothing. Node.js standard library only.
 
+const fs = require('node:fs');
 const { readJson, quickReference, masterPath } = require('./build.js');
 
 const WIDTH = 72;
@@ -14,6 +15,7 @@ const USAGE = [
   '       lex road             the road of a pull request',
   '       lex /<text>          search words, Latin senses and jobs',
   '       lex -i               the interactive screen (q quits)',
+  '       lex drift <path>     compare a copy with the master and list what differs',
   '       lex --help           this help',
 ].join('\n');
 
@@ -115,6 +117,18 @@ function formatSearch(master, text) {
 function run(args, master) {
   if (args.length === 1 && ['--help', '-h', 'help'].includes(args[0])) return { out: `${USAGE}\n`, err: '', code: 0 };
   if (!args.length) return { out: quickReference(master), err: '', code: 0 };
+
+  if (args[0] === 'drift') {
+    if (args.length !== 2) return { out: '', err: `Usage: lex drift <path>\n`, code: 2 };
+    let text;
+    try {
+      text = fs.readFileSync(args[1], 'utf8');
+    } catch (error) {
+      return { out: '', err: `Cannot read ${args[1]}: ${error.code || error.message}\n`, code: 2 };
+    }
+    // Loaded here because lex-drift.js and build.js are only needed for this mode.
+    return require('./lex-drift.js').report(master, text, args[1]);
+  }
 
   const query = args.join(' ');
   if (query.startsWith('/')) return formatSearch(master, query.slice(1));
