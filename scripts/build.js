@@ -264,6 +264,6 @@ function main() {
   console.log('Dry run only. Run node scripts/build.js --write to update generated documents.');
 }
 
-module.exports = { readJson, validateMaster, quickReference, masterPath };
+module.exports = { readJson, validateMaster, glossary, quickReference, masterPath, generatedHeader };
 
 if (require.main === module) main();
