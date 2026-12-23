@@ -5,7 +5,7 @@
 //   1. a copy of lexemes.json         -> words missing, extra, or with changed fields
 //   2. a copy of a generated document -> the lines that differ from a fresh build
 //      (docs/quick-reference.txt or docs/glossary.md, known by their first line)
-//   3. any other text file            -> master words the file never mentions
+//   3. any other text file            -> master words the file never mentions as whole words
 // Exit code: 0 no drift, 1 drift found, 2 the copy could not be read.
 
 const { glossary, quickReference, generatedHeader } = require('./build.js');
@@ -93,10 +93,17 @@ function diffLines(expected, actual) {
   return lines;
 }
 
+// True when the word (or phrase) stands on its own in the text, not inside a longer word:
+// "prima" is not found in "primary", nor "check" in "checked".
+function mentions(haystack, word) {
+  const parts = normalize(word).split(' ').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return new RegExp(`(^|[^a-z0-9])${parts.join('\\s+')}($|[^a-z0-9])`).test(haystack);
+}
+
 function compareText(master, text) {
   const haystack = normalize(text);
   return master.entries
-    .filter((entry) => entry.status !== 'sibling' && !haystack.includes(normalize(entry.word)))
+    .filter((entry) => entry.status !== 'sibling' && !mentions(haystack, entry.word))
     .map((entry) => `not mentioned: ${entry.word}`);
 }
 
@@ -113,7 +120,7 @@ const KIND_NAMES = {
   json: 'a copy of lexemes.json',
   'quick-reference': 'a copy of the generated quick reference',
   glossary: 'a copy of the generated glossary',
-  text: 'a plain text copy (checked for master words it never mentions)',
+  text: 'a plain text copy (checked for master words it never mentions as whole words)',
 };
 
 function report(master, text, label) {
@@ -125,4 +132,4 @@ function report(master, text, label) {
   return { out: `${head}\nDrift found:\n${shown.map((line) => `  ${line}`).join('\n')}\n`, err: '', code: 1 };
 }
 
-module.exports = { drift, report, diffLines, kindOf };
+module.exports = { drift, report, diffLines, kindOf, mentions };

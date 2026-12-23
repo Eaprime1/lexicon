@@ -5,7 +5,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { items, render, handleKey, initialState } = require('./lex-screen.js');
+const { items, render, handleKey, initialState, start } = require('./lex-screen.js');
 const { readJson, masterPath } = require('./build.js');
 
 const master = readJson(masterPath);
@@ -101,4 +101,56 @@ test('the list scrolls to keep the choice in view', () => {
   const state = press(initialState(), key('end'));
   const screen = render(master, state, 90, 12);
   assert.ok(screen.some((line) => line.startsWith('│> ')), 'the chosen word is on screen');
+});
+
+// A stand-in terminal: input that takes keys, output that records what is written.
+function fakeTerminal() {
+  const { EventEmitter } = require('node:events');
+  const input = new EventEmitter();
+  Object.assign(input, { isTTY: true, raw: false, setRawMode(on) { this.raw = on; }, resume() {}, pause() {} });
+  const output = new EventEmitter();
+  Object.assign(output, { isTTY: true, columns: 90, rows: 20, text: '', write(chunk) { this.text += chunk; } });
+  return { input, output };
+}
+const RESTORE = '\x1b[?25h\x1b[?1049l';
+
+test('quitting gives the terminal back and removes its handlers', async () => {
+  const { input, output } = fakeTerminal();
+  const before = process.listenerCount('SIGTERM');
+  const done = start(master, input, output, { exit: () => {} });
+  assert.equal(input.raw, true);
+  assert.equal(process.listenerCount('SIGTERM'), before + 1);
+  input.emit('keypress', 'q', key('q'));
+  assert.equal(await done, 0);
+  assert.equal(input.raw, false);
+  assert.ok(output.text.endsWith(RESTORE));
+  assert.equal(process.listenerCount('SIGTERM'), before);
+});
+
+test('a kill signal gives the terminal back before exiting', () => {
+  const { input, output } = fakeTerminal();
+  const codes = [];
+  start(master, input, output, { exit: (code) => codes.push(code) });
+  const handler = process.listeners('SIGTERM').at(-1);
+  handler();
+  assert.deepEqual(codes, [143]);
+  assert.equal(input.raw, false);
+  assert.ok(output.text.endsWith(RESTORE));
+});
+
+test('an error while drawing gives the terminal back and exits 1', async () => {
+  const { input, output } = fakeTerminal();
+  const done = start(master, input, output, { exit: () => {} });
+  output.rows = undefined;
+  output.columns = { toString() { throw new Error('broken size'); } };
+  const write = process.stderr.write;
+  process.stderr.write = () => true;
+  try {
+    input.emit('keypress', 'j', key('j'));
+  } finally {
+    process.stderr.write = write;
+  }
+  assert.equal(await done, 1);
+  assert.equal(input.raw, false);
+  assert.ok(output.text.endsWith(RESTORE));
 });

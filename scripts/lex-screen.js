@@ -148,39 +148,69 @@ function handleKey(master, state, key, listHeight = 20) {
 }
 
 // Run the screen in the terminal. Returns an exit code.
-function start(master, input = process.stdin, output = process.stdout) {
+// The terminal is always given back (raw mode off, cursor shown, normal screen): on q, on an error
+// while drawing, on a kill signal, and when the process exits for any other reason.
+function start(master, input = process.stdin, output = process.stdout, options = {}) {
   if (!input.isTTY || !output.isTTY) {
     process.stderr.write('lex -i needs an interactive terminal. Try lex, lex <word> or lex road.\n');
     return Promise.resolve(2);
   }
+  const exit = options.exit || ((code) => process.exit(code));
   return new Promise((resolve) => {
     let state = initialState();
+    let restored = false;
     const size = () => ({ cols: output.columns || 80, rows: output.rows || 24 });
     const draw = () => {
       const { cols, rows } = size();
       output.write(`\x1b[H${render(master, state, cols, rows).join('\r\n')}\x1b[J`);
     };
-    const finish = () => {
+    const restore = () => {
+      if (restored) return;
+      restored = true;
       input.removeListener('keypress', onKey);
       output.removeListener('resize', draw);
+      process.removeListener('exit', restore);
+      for (const [signal, handler] of signalHandlers) process.removeListener(signal, handler);
       if (input.setRawMode) input.setRawMode(false);
       input.pause();
       output.write('\x1b[?25h\x1b[?1049l');
-      resolve(0);
+    };
+    const signalHandlers = [
+      ['SIGTERM', 143],
+      ['SIGHUP', 129],
+    ].map(([signal, code]) => [signal, () => {
+      restore();
+      exit(code);
+    }]);
+    const finish = (code) => {
+      restore();
+      resolve(code);
     };
     const onKey = (_text, key) => {
       if (!key) return;
-      state = handleKey(master, state, key, size().rows - 2);
-      if (state.quit) finish();
-      else draw();
+      try {
+        state = handleKey(master, state, key, size().rows - 2);
+        if (state.quit) finish(0);
+        else draw();
+      } catch (error) {
+        finish(1);
+        process.stderr.write(`lex -i stopped: ${error.message}\n`);
+      }
     };
+    process.once('exit', restore);
+    for (const [signal, handler] of signalHandlers) process.once(signal, handler);
     readline.emitKeypressEvents(input);
     input.setRawMode(true);
     input.resume();
     output.write('\x1b[?1049h\x1b[?25l');
     input.on('keypress', onKey);
     output.on('resize', draw);
-    draw();
+    try {
+      draw();
+    } catch (error) {
+      finish(1);
+      process.stderr.write(`lex -i stopped: ${error.message}\n`);
+    }
   });
 }
 
