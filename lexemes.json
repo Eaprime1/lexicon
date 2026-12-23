@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0-candidate",
-  "stamp": "202612090411",
+  "version": "1.1.0-candidate",
+  "stamp": "202612222302",
   "entries": [
     {
       "word": "claude",
@@ -136,7 +136,7 @@
       "word": "probatio",
       "kind": "action",
       "latin": "Examination or testing of proof; dictionary sense unconfirmed.",
-      "job": "The soft seal cue; the owner sets ready-for-oversight and the contributor states readiness.",
+      "job": "The check every contributor runs before the seal; the owner calls it (^^^probatio), each seat reports pass or flags, and a clear check sets ready-for-oversight. It no longer seals (owner's ruling 202612120155).",
       "mark": "N",
       "status": "live",
       "parser": true,
@@ -513,7 +513,7 @@
       "word": "ultima probatio",
       "kind": "seal-phrase",
       "latin": "Combination of seed glosses; historical phrase usage unconfirmed.",
-      "job": "The owner's final seal. It does not merge the pull request.",
+      "job": "The older seal phrase; sigillum replaced it as the seal word (owner's ruling 202612120153). The parser still reads it. It does not merge the pull request.",
       "mark": "N",
       "status": "live",
       "parser": true,
@@ -526,7 +526,7 @@
       "word": "sigillum",
       "kind": "action",
       "latin": "Seal; Latin sigillum. Project sense ruled by the owner.",
-      "job": "The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557. The seal itself stays manual until custos #560 merges (^^^sigillum, or finalize alone on its own line).",
+      "job": "The seal word: the owner seals the package after a clear probatio (owner's ruling 202612120153). ^^^sigillum seals since custos #560, with finalize alone on its own line as the backup.",
       "mark": "N",
       "status": "live",
       "parser": true,
@@ -629,16 +629,23 @@
   ],
   "road": {
     "sequence": [
+      "probatio",
+      "sigillum",
+      "coniunctio"
+    ],
+    "owner_only": [
+      "probatio",
+      "sigillum",
+      "coniunctio"
+    ],
+    "working": "A draft pull request is the work in progress; no opus label for now (owner's ruling 202612120251).",
+    "loop": "Flags from probatio go to emenda, then probatio again; only a clear probatio reaches sigillum.",
+    "previous": [
       "recensio",
       "ultima recensio",
       "probatio",
       "inspectio",
       "emenda",
-      "ultima probatio",
-      "coniunctio"
-    ],
-    "owner_only": [
-      "probatio",
       "ultima probatio",
       "coniunctio"
     ]
@@ -664,5 +671,35 @@
       "docs/glossary.md",
       "docs/quick-reference.txt"
     ]
-  }
+  },
+  "tiers": [
+    {
+      "tier": 2,
+      "name": "Deuce",
+      "for": "typo, link, one-line fix",
+      "journey": "one checkbox: - [x] iter peractum with the custody stamp",
+      "gates": "none"
+    },
+    {
+      "tier": 3,
+      "name": "Triad",
+      "for": "an ordinary change in one area",
+      "journey": "a three-line journey note: what, why, how it was checked",
+      "gates": "probatio clear"
+    },
+    {
+      "tier": 5,
+      "name": "Quintessence",
+      "for": "a feature, several files, or a change other repos copy",
+      "journey": "the journey note plus a drift check of every carbonite it touches",
+      "gates": "probatio clear, then inspectio (observer review)"
+    },
+    {
+      "tier": 7,
+      "name": "Blackjack",
+      "for": "a team effort or an adventure, many PRs or repos",
+      "journey": "a Tabula and a named curator",
+      "gates": "probatio, inspectio, and the Tabula read before the seal"
+    }
+  ]
 }

@@ -18,6 +18,8 @@ It writes nothing and needs only Node.js.
   call it, whether the parser reads it, its step on the road, and its source.
   A phrase works too: `node scripts/lex.js ultima probatio`.
 - `node scripts/lex.js road` shows the road of a pull request in order.
+- `node scripts/lex.js tier` shows the four paperwork tiers (2, 3, 5, 7), and
+  `node scripts/lex.js tier 3` shows one.
 - `node scripts/lex.js /seal` searches words, Latin senses and jobs.
 - `node scripts/lex.js -i` opens the interactive screen: the road and the
   word groups on the left, the chosen word on the right. Arrow keys or `j`

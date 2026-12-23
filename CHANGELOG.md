@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Bring the master up to the owner's Dec 2026 rulings (version 1.1.0-candidate): the road
+  is probatio > sigillum > coniunctio with the emenda loop, probatio is the check and no
+  longer seals, sigillum is the seal, and the earlier road is kept as `road.previous`.
+  Add the four paperwork tiers (2, 3, 5, 7) to the master, the schema, the generated
+  docs, and `lex tier` (lex mission, PR 4).
 - Add `lex drift <path>`: compare a carbonite copy with the master and list what
   differs, exiting 1 on drift (lex mission, PR 3).
 - Add `lex -i`, the interactive screen: word list and chosen word side by side, with

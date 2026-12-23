@@ -42,7 +42,7 @@ against this master.
   claude`). `^^^` means everyone; a name last assigns the work. A call is a
   mode, not a keyword: read the whole request before acting. Calls inside
   quotes, code or examples are not calls.
-- Only the owner seals (`ultima probatio`) and merges (`coniunctio`). You
+- Only the owner seals (`sigillum`) and merges (`coniunctio`). You
   never seal, never merge, and never tag a release.
 
 ## Working on a pull request

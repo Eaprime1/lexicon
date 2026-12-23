@@ -2,7 +2,7 @@
 
 # Lexicon glossary
 
-Version: 1.0.0-candidate · custody stamp: 202612090411
+Version: 1.1.0-candidate · custody stamp: 202612222302
 
 This master records the vocabulary and its project job. A dictionary sense marked unconfirmed
 has not been verified from a cited external source.
@@ -95,7 +95,7 @@ has not been verified from a cited external source.
 
 - Kind: action; mark: N; status: live.
 - Latin: Examination or testing of proof; dictionary sense unconfirmed.
-- Job: The soft seal cue; the owner sets ready-for-oversight and the contributor states readiness.
+- Job: The check every contributor runs before the seal; the owner calls it (^^^probatio), each seat reports pass or flags, and a clear check sets ready-for-oversight. It no longer seals (owner's ruling 202612120155).
 - Parser: yes; owner only: yes; scope: global.
 - Since: 2026-09-26; source: `seed/custos/docs/latin-workflow-v2.md`.
 
@@ -191,7 +191,7 @@ has not been verified from a cited external source.
 
 - Kind: action; mark: N; status: live.
 - Latin: Seal; Latin sigillum. Project sense ruled by the owner.
-- Job: The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557. The seal itself stays manual until custos #560 merges (^^^sigillum, or finalize alone on its own line).
+- Job: The seal word: the owner seals the package after a clear probatio (owner's ruling 202612120153). ^^^sigillum seals since custos #560, with finalize alone on its own line as the backup.
 - Parser: yes; owner only: yes; scope: global.
 - Since: 2026-12-13; source: `custos .github/scripts/cue-parser.js (#557)`.
 
@@ -343,7 +343,7 @@ has not been verified from a cited external source.
 
 - Kind: seal-phrase; mark: N; status: live.
 - Latin: Combination of seed glosses; historical phrase usage unconfirmed.
-- Job: The owner's final seal. It does not merge the pull request.
+- Job: The older seal phrase; sigillum replaced it as the seal word (owner's ruling 202612120153). The parser still reads it. It does not merge the pull request.
 - Parser: yes; owner only: yes; scope: global.
 - Since: 2026-09-26; source: `seed/custos/docs/latin-workflow-v2.md`.
 
@@ -404,3 +404,14 @@ has not been verified from a cited external source.
 - Job: Records that a document was intentionally referenced; this is not built.
 - Parser: no; owner only: no; scope: global.
 - Since: 2026-10-31; source: `seed/custos/signum/signum.md`.
+
+## Tiers
+
+The final stages are sized to the pull request.
+
+| Tier | For | Journey record | Gates before sigillum |
+| --- | --- | --- | --- |
+| 2, Deuce | typo, link, one-line fix | one checkbox: - [x] iter peractum with the custody stamp | none |
+| 3, Triad | an ordinary change in one area | a three-line journey note: what, why, how it was checked | probatio clear |
+| 5, Quintessence | a feature, several files, or a change other repos copy | the journey note plus a drift check of every carbonite it touches | probatio clear, then inspectio (observer review) |
+| 7, Blackjack | a team effort or an adventure, many PRs or repos | a Tabula and a named curator | probatio, inspectio, and the Tabula read before the seal |
