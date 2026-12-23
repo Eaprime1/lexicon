@@ -67,7 +67,8 @@ test('/ starts a search; typing filters; Enter keeps it; Esc clears it', () => {
   assert.equal(state.mode, 'search');
   state = press(state, ...'sigillum'.split('').map((letter) => key(letter)));
   assert.equal(state.query, 'sigillum');
-  assert.equal(chosenWord(state), 'sigillum');
+  assert.match(render(master, state, 90, 14).join('\n'), /│[> ] sigillum /);
+  assert.match(render(master, state, 90, 14)[2], /MATCHES/);
   state = press(state, key('return', '\r'));
   assert.equal(state.mode, 'browse');
   assert.equal(state.query, 'sigillum');

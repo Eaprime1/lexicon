@@ -1,6 +1,6 @@
 GENERATED FROM lexemes.json. DO NOT HAND-EDIT.
 LATIN WORKFLOW QUICK REFERENCE
-version 1.0.0-candidate · custody stamp 202612090411
+version 1.1.0-candidate · custody stamp 202612222302
 ------------------------------------------------------------
 
 HOW TO CALL
@@ -15,7 +15,7 @@ HOW TO CALL
 ACTIONS (the work)
   recensio               Review the work, find discrepancies, and fix findings.
   ultima recensio        The final review pass, not the seal: every finding is fixed or carried forward by name, with no new scope.
-  probatio               The soft seal cue; the owner sets ready-for-oversight and the contributor states readiness.
+  probatio               The check every contributor runs before the seal; the owner calls it (^^^probatio), each seat reports pass or flags, and a clear check sets ready-for-oversight. It no longer seals (owner's ruling 202612120155).
   lustratio              Optionally polish coherence, presentation, and provenance without changing scope.
   judicium               Stop for a decision, give options and a recommendation, then wait for the owner.
   novissimum             Close loose ends or carry them forward with a named owner and destination.
@@ -27,7 +27,7 @@ ACTIONS (the work)
   inspectio              The oversight observer's review: re-check claims, score M1 to M8, and report flags or inspected.
   observatio             Names the observation record left by an inspectio review.
   coniunctio             The owner's merge call, after gates are checked and any concern is ruled.
-  sigillum               The seal word (owner's ruling, Dec 2026): the owner seals after probatio. custos's parser reads it as a ^^^ trigger since #557. The seal itself stays manual until custos #560 merges (^^^sigillum, or finalize alone on its own line).
+  sigillum               The seal word: the owner seals the package after a clear probatio (owner's ruling 202612120153). ^^^sigillum seals since custos #560, with finalize alone on its own line as the backup.
 
 MODIFIERS (the scope or tempo)
   prima                  Orient and make no changes.
@@ -53,7 +53,7 @@ VERBS (parser cues and maintenance commands)
   sync-labels            Custos maintenance command addressed with the custos seat.
 
 SEAL PHRASES
-  ultima probatio        The owner's final seal. It does not merge the pull request.
+  ultima probatio        The older seal phrase; sigillum replaced it as the seal word (owner's ruling 202612120153). The parser still reads it. It does not merge the pull request.
 
 SIGNUM MARKS (records, not calls)
   signum                 Umbrella name for project marks: records that say what was checked about work and by whom.
@@ -65,11 +65,28 @@ SIGNUM MARKS (records, not calls)
   Reference Mark         Records that a document was intentionally referenced; this is not built.
 
 THE ROAD
-  recensio  >  ultima recensio  >  probatio  >  inspectio  >  emenda  >  ultima probatio  >  coniunctio
+  probatio  >  sigillum  >  coniunctio
+  Flags from probatio go to emenda, then probatio again; only a clear probatio reaches sigillum.
+  A draft pull request is the work in progress; no opus label for now (owner's ruling 202612120251).
+  Earlier road: recensio > ultima recensio > probatio > inspectio > emenda > ultima probatio > coniunctio
+
+TIERS (the paperwork grows with the PR)
+  2 Deuce                typo, link, one-line fix
+                         journey: one checkbox: - [x] iter peractum with the custody stamp
+                         gates: none
+  3 Triad                an ordinary change in one area
+                         journey: a three-line journey note: what, why, how it was checked
+                         gates: probatio clear
+  5 Quintessence         a feature, several files, or a change other repos copy
+                         journey: the journey note plus a drift check of every carbonite it touches
+                         gates: probatio clear, then inspectio (observer review)
+  7 Blackjack            a team effort or an adventure, many PRs or repos
+                         journey: a Tabula and a named curator
+                         gates: probatio, inspectio, and the Tabula read before the seal
 
 OWNER ONLY
   probatio
-  ultima probatio
+  sigillum
   coniunctio
 
 OLD CARET NAMES (dated markers, not live names)

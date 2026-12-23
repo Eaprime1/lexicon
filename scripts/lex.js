@@ -13,6 +13,7 @@ const USAGE = [
   'Usage: lex                  the whole card',
   '       lex <word>           one word (several words for a phrase: lex ultima probatio)',
   '       lex road             the road of a pull request',
+  '       lex tier [2|3|5|7]   the paperwork tiers, or one tier',
   '       lex /<text>          search words, Latin senses and jobs',
   '       lex -i               the interactive screen (q quits)',
   '       lex drift <path>     compare a copy with the master and list what differs',
@@ -98,8 +99,30 @@ function formatRoad(master) {
     const label = `${String(index + 1).padStart(2)}. ${word.padEnd(17)}${who}  `;
     lines.push(label + wrap(job, ' '.repeat(label.length)));
   });
+  const notes = [master.road.loop, master.road.working].filter(Boolean);
+  if (notes.length) lines.push('', ...notes.map((note) => wrap(note, '')));
+  if (master.road.previous) lines.push('', wrap(`Earlier road: ${master.road.previous.join(' > ')}`, '  '));
   lines.push('', `master ${master.version} · custody stamp ${master.stamp}`);
   return `${lines.join('\n')}\n`;
+}
+
+function formatTiers(master, which) {
+  const tiers = master.tiers || [];
+  if (!tiers.length) return { out: '', err: 'The master holds no tiers yet.\n', code: 1 };
+  const chosen = which === undefined ? tiers : tiers.filter((tier) => String(tier.tier) === which);
+  if (!chosen.length) {
+    return { out: '', err: `No tier ${which}. Tiers: ${tiers.map((tier) => tier.tier).join(', ')}.\n`, code: 1 };
+  }
+  const blocks = chosen.map((tier) =>
+    [
+      `TIER ${tier.tier}, ${tier.name}`,
+      field('For', tier.for),
+      field('Journey', tier.journey),
+      field('Gates', tier.gates),
+    ].join('\n'),
+  );
+  const tail = which === undefined ? ['When unsure, the lower tier wins.'] : [];
+  return { out: `${[...blocks, ...tail].join('\n\n')}\n`, err: '', code: 0 };
 }
 
 function formatSearch(master, text) {
@@ -137,6 +160,10 @@ function run(args, master) {
   const entry = findEntry(master, query);
   if (entry) return { out: formatEntry(master, entry), err: '', code: 0 };
   if (normalize(query) === 'road') return { out: formatRoad(master), err: '', code: 0 };
+  if (normalize(args[0]) === 'tier' || normalize(args[0]) === 'tiers') {
+    if (args.length > 2) return { out: '', err: 'Usage: lex tier [2|3|5|7]\n', code: 2 };
+    return formatTiers(master, args[1]);
+  }
   if (query.startsWith('-')) return { out: '', err: `Unknown option ${query}.\n${USAGE}\n`, code: 2 };
 
   const near = suggestions(master, query);
@@ -160,6 +187,6 @@ function main() {
   process.exitCode = result.code;
 }
 
-module.exports = { run, findEntry, search, suggestions, formatEntry, formatRoad };
+module.exports = { run, findEntry, search, suggestions, formatEntry, formatRoad, formatTiers };
 
 if (require.main === module) main();

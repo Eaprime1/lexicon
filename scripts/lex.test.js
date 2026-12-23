@@ -36,7 +36,16 @@ const fixture = {
     entry('sigillum', 'action', 'The seal word.', { parser: false, status: 'words-only' }),
     entry('Quill', 'signum', 'A record mark.', { status: 'sibling', parser: false }),
   ],
-  road: { sequence: ['recensio', 'probatio', 'ultima probatio'], owner_only: ['probatio', 'ultima probatio'] },
+  road: {
+    sequence: ['recensio', 'probatio', 'ultima probatio'],
+    owner_only: ['probatio', 'ultima probatio'],
+    loop: 'Flags go back.',
+    previous: ['old', 'road'],
+  },
+  tiers: [
+    { tier: 2, name: 'Deuce', for: 'a typo', journey: 'one checkbox', gates: 'none' },
+    { tier: 3, name: 'Triad', for: 'an ordinary change', journey: 'three lines', gates: 'probatio clear' },
+  ],
   notation: {
     call_sigil: '^^^',
     call_form: '^^^<trigger> [modifiers] [name]',
@@ -88,6 +97,26 @@ test('road lists every step in order and marks the owner steps', () => {
   assert.match(steps[1], /owner/);
 });
 
+test('road shows its notes and the earlier road', () => {
+  const { out } = run(['road'], fixture);
+  assert.match(out, /Flags go back\./);
+  assert.match(out, /Earlier road: old > road/);
+});
+
+test('tier lists every tier, or one, and refuses an unknown tier', () => {
+  const all = run(['tier'], fixture);
+  assert.equal(all.code, 0);
+  assert.match(all.out, /TIER 2, Deuce[\s\S]*TIER 3, Triad/);
+  assert.match(all.out, /lower tier wins/);
+  const one = run(['tier', '3'], fixture);
+  assert.match(one.out, /^TIER 3, Triad/);
+  assert.doesNotMatch(one.out, /Deuce/);
+  assert.match(one.out, /Gates: {4}probatio clear/);
+  assert.equal(run(['tier', '4'], fixture).code, 1);
+  assert.equal(run(['tier', '2', '3'], fixture).code, 2);
+  assert.equal(run(['tier'], { ...fixture, tiers: undefined }).code, 1);
+});
+
 test('search matches word, Latin sense or job', () => {
   assert.deepEqual(search(fixture, 'seal').map((item) => item.word), ['probatio', 'ultima probatio', 'sigillum']);
   assert.deepEqual(search(fixture, 'record').map((item) => item.word), ['Quill']);
@@ -117,4 +146,6 @@ test('every word in the real master can be looked up', () => {
     assert.ok(result.out.startsWith(item.word), item.word);
   }
   assert.equal(run(['road'], master).code, 0);
+  assert.deepEqual(master.tiers.map((tier) => tier.tier), [2, 3, 5, 7]);
+  assert.equal(run(['tier'], master).code, 0);
 });

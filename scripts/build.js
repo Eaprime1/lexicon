@@ -151,6 +151,14 @@ function glossary(master) {
       );
     }
   }
+  if (master.tiers) {
+    lines.push('## Tiers', '', 'The final stages are sized to the pull request.', '');
+    lines.push('| Tier | For | Journey record | Gates before sigillum |', '| --- | --- | --- | --- |');
+    for (const tier of master.tiers) {
+      lines.push(`| ${tier.tier}, ${tier.name} | ${tier.for} | ${tier.journey} | ${tier.gates} |`);
+    }
+    lines.push('');
+  }
   return `${lines.join('\n').trimEnd()}\n`;
 }
 
@@ -188,7 +196,18 @@ function quickReference(master) {
   }
   lines.push('THE ROAD');
   lines.push(`  ${master.road.sequence.join('  >  ')}`);
+  for (const note of [master.road.loop, master.road.working]) if (note) lines.push(`  ${note}`);
+  if (master.road.previous) lines.push(`  Earlier road: ${master.road.previous.join(' > ')}`);
   lines.push('');
+  if (master.tiers) {
+    lines.push('TIERS (the paperwork grows with the PR)');
+    for (const tier of master.tiers) {
+      lines.push(`  ${`${tier.tier} ${tier.name}`.padEnd(22)} ${tier.for}`);
+      lines.push(`  ${''.padEnd(22)} journey: ${tier.journey}`);
+      lines.push(`  ${''.padEnd(22)} gates: ${tier.gates}`);
+    }
+    lines.push('');
+  }
   lines.push('OWNER ONLY');
   for (const word of master.road.owner_only) lines.push(`  ${word}`);
   lines.push('');
