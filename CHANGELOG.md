@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `lex -i`, the interactive screen: word list and chosen word side by side, with
+  search (lex mission, PR 2).
 - Add `lex`, a read-only terminal lookup for the master: the whole card, one word,
   the road, and search (lex mission, PR 1). `scripts/build.js` now exports its helpers.
 - Add the seed-derived lexeme master, schema, generated glossary and quick
