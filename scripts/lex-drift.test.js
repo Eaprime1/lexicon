@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { drift, diffLines, kindOf } = require('./lex-drift.js');
+const { drift, diffLines, kindOf, mentions } = require('./lex-drift.js');
 const { run } = require('./lex.js');
 const { readJson, masterPath, glossary, quickReference } = require('./build.js');
 
@@ -65,6 +65,17 @@ test('a plain text copy lists master words it never mentions, but not sibling ma
   const words = master.entries.filter((entry) => entry.status !== 'sibling').map((entry) => entry.word);
   const text = words.filter((word) => word !== 'sigillum').join('\n');
   assert.deepEqual(drift(master, text).lines, ['not mentioned: sigillum']);
+});
+
+test('a plain text copy counts only whole words, not words inside longer ones', () => {
+  const lines = drift(master, 'The primary goal is checked.').lines;
+  assert.ok(lines.includes('not mentioned: prima'));
+  assert.ok(lines.includes('not mentioned: check'));
+  assert.equal(mentions('see ultima probatio here', 'ultima probatio'), true);
+  assert.equal(mentions('ultima\n  probatio', 'ultima probatio'), true);
+  assert.equal(mentions('use sync-labels.', 'sync-labels'), true);
+  assert.equal(mentions('prima.', 'prima'), true);
+  assert.equal(mentions('suprema', 'prima'), false);
 });
 
 test('lex drift reads a file and sets the exit code', () => {
