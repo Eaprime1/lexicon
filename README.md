@@ -6,6 +6,8 @@ and seal phrases, alongside its sibling Signum marks.
 [`lexemes.json`](lexemes.json) is the single source of truth. Files in `docs/`
 marked as generated are carbonites: checked copies built from that master.
 The origin records from custos live under `seed/custos/` and are read-only.
+Legacy and archive records (written before anything leaves the active repo)
+live under [`legacy/`](legacy/README.md).
 
 ## Look up a word: `lex`
 

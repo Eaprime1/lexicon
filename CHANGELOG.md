@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `legacy/`, with the first record: every pull request (#1 to #11) and every
+  branch reviewed before the old branches are deleted (202612252305).
 - Bring the master up to the owner's Dec 2026 rulings (version 1.1.0-candidate): the road
   is probatio > sigillum > coniunctio with the emenda loop, probatio is the check and no
   longer seals, sigillum is the seal, and the earlier road is kept as `road.previous`.
