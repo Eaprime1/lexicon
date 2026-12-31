@@ -6,6 +6,9 @@ before the old PR branches are deleted. Merging this record is the owner's,
 under `^^^probatio` and `^^^sigillum`. Deleting branches is the owner's, after
 the seal.
 
+Working in VS Code: see [../VSCODE.md](../VSCODE.md) for the tasks and
+Copilot prompts that help develop this record.
+
 ## Marks
 
 - **[PR]** found in the pull request itself (description, commit, review,
@@ -74,6 +77,7 @@ The branch table is in [branches.md](branches.md).
 5. **Stale header in `.github/copilot-instructions.md`.** Its first comment
    still reads "Draft carbonite 202612090411 ... Goes in the repo ... in
    Eric's seed commit". Replace it with a current stamp line. [S]
+   **Done 202612301836** on this record's branch, with the VS Code kit.
 6. **The @-mention rule and the seed copies.** The rule bans writing `@claude`
    and other seat handles in docs, but the read-only seed copies contain them.
    Copilot raised this on #2 and nobody answered. Exempt verbatim copies under

@@ -6,6 +6,7 @@ its ideas, loose ends and lessons stay in the chain of custody after it goes.
 
 - Records are dated folders: `YYYYMMDDHHMM_<what>/`, Pacific time.
 - Nothing here is generated, and no parser reads it.
+- Working in VS Code: start with [VSCODE.md](VSCODE.md).
 - Nothing here is deleted. A record that is replaced is kept, and the newer one
   names it.
 

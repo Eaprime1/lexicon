@@ -1,0 +1,113 @@
+{
+  // Lexicon tasks. Run with Ctrl+Shift+P > "Tasks: Run Task".
+  // Every task here reads only; none writes, pushes or deletes.
+  // Kit stamp 202612301836 (Pacific). See legacy/VSCODE.md.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "lexicon: check (build + all tests)",
+      "type": "shell",
+      "command": "node scripts/build.js --check && node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "lex: look up a word",
+      "type": "shell",
+      "command": "node scripts/lex.js ${input:word}",
+      "problemMatcher": []
+    },
+    {
+      "label": "lex: search",
+      "type": "shell",
+      "command": "node scripts/lex.js /${input:search}",
+      "problemMatcher": []
+    },
+    {
+      "label": "lex: road",
+      "type": "shell",
+      "command": "node scripts/lex.js road",
+      "problemMatcher": []
+    },
+    {
+      "label": "lex: tiers",
+      "type": "shell",
+      "command": "node scripts/lex.js tier",
+      "problemMatcher": []
+    },
+    {
+      "label": "lex: interactive screen",
+      "type": "shell",
+      "command": "node scripts/lex.js -i",
+      "presentation": { "focus": true, "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "lex: drift check a copy",
+      "type": "shell",
+      "command": "node scripts/lex.js drift ${input:copyPath}",
+      "problemMatcher": []
+    },
+    {
+      "label": "legacy: fetch branches from GitHub",
+      "type": "shell",
+      "command": "git fetch origin --prune",
+      "problemMatcher": []
+    },
+    {
+      "label": "legacy: branch table (is each branch on main?)",
+      "type": "shell",
+      "command": "node scripts/legacy-branches.js",
+      "dependsOn": "legacy: fetch branches from GitHub",
+      "problemMatcher": []
+    },
+    {
+      "label": "legacy: compare one branch with main",
+      "type": "shell",
+      "command": "echo 'Commits on origin/${input:branch} not on main:' && git log --oneline origin/main..origin/${input:branch} && echo 'Files changed since the branch left main:' && git diff --stat origin/main...origin/${input:branch}",
+      "problemMatcher": []
+    },
+    {
+      "label": "legacy: open a PR record",
+      "type": "shell",
+      "command": "code -r legacy/202612252305_pr-legacy/pr-${input:pr}.md",
+      "problemMatcher": []
+    },
+    {
+      "label": "legacy: open the index",
+      "type": "shell",
+      "command": "code -r legacy/202612252305_pr-legacy/index.md",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "word", "type": "promptString", "description": "Word or phrase to look up", "default": "probatio" },
+    { "id": "search", "type": "promptString", "description": "Text to search for in words and jobs" },
+    { "id": "copyPath", "type": "promptString", "description": "Path of a copy to check against the master", "default": "seed/custos/docs/latin-lexemes.txt" },
+    {
+      "id": "branch",
+      "type": "pickString",
+      "description": "Branch to compare with main",
+      "options": [
+        "seed/custos-origin",
+        "copilot/copilot-setup-lexicon",
+        "fix/cue-parser-owner-fails-closed",
+        "claude/lexicon-triple-caret",
+        "claude/refresh-parser-seed",
+        "claude/project-thread-fsp6zr",
+        "lex/print-modes",
+        "lex/interactive",
+        "lex/drift",
+        "lex/master-rulings",
+        "repo-standard-20261227",
+        "legacy/pr-record-202612252305"
+      ]
+    },
+    {
+      "id": "pr",
+      "type": "pickString",
+      "description": "PR record to open",
+      "options": ["01", "02", "03", "04", "06", "07", "08", "09", "10", "11"]
+    }
+  ]
+}

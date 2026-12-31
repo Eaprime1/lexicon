@@ -19,7 +19,11 @@ owner's, after this record is sealed.
 | `lex/interactive` | #9 | 0 | Safe after seal | Ancestor of `main` |
 | `lex/drift` | #10 | 0 | Safe after seal | Ancestor of `main` |
 | `lex/master-rulings` | #11 | 0 | Safe after seal | Ancestor of `main` |
-| `legacy/pr-record-202612252305` | this record | (new) | Keep until merged | Holds this record |
+| `legacy/pr-record-202612252305` | #12 (this record) | 2 | Keep until merged | Holds this record and the VS Code kit |
+| `repo-standard-20261227` | #13, open | 1 | Keep until #13 closes | Created after this record was written (Dec 27): SECURITY, CODEOWNERS, PR template, Dependabot, STATE, driftwood. Not reviewed here; give it its own record when #13 closes |
 | `main` | | | Keep | The master |
 
-No branch needs to be kept for its content.
+No old branch needs to be kept for its content.
+
+Refreshed 202612301836 (Pacific) with `node scripts/legacy-branches.js`; the
+ten old branches still read the same.

@@ -35,7 +35,9 @@ It writes nothing and needs only Node.js.
 To type just `lex`, add an alias such as
 `alias lex='node ~/lexicon/scripts/lex.js'` to your shell profile, with the
 path to your clone. Tests:
-`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js`.
+`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js`.
+In VS Code, the same checks and these lookups are tasks: see
+[legacy/VSCODE.md](legacy/VSCODE.md).
 
 ## Build and check
 

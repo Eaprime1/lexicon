@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a VS Code kit for the legacy record: read-only tasks, four Copilot Chat
+  prompt files, and `scripts/legacy-branches.js`, which tells whether each
+  branch's content is on main, squash merges included (202612301836).
 - Add `legacy/`, with the first record: every pull request (#1 to #11) and every
   branch reviewed before the old branches are deleted (202612252305).
 - Bring the master up to the owner's Dec 2026 rulings (version 1.1.0-candidate): the road
