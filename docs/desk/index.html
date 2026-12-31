@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lexicon desk</title>
+<!-- The lexicon desk, web side. Reads data.json (built by scripts/desk.js) and can refresh
+     the pull requests straight from GitHub's public API. No keys, no tracking, no cookies.
+     Stamp 202612302355 (Pacific). -->
+<style>
+  :root { --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #dedbd3; --panel: #ffffff; --accent: #7a4b16; --ok: #2f6b3a; --warn: #8a5a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161614; --fg: #ecebe6; --muted: #a09e97; --line: #34332f; --panel: #1f1f1c; --accent: #e0a458; --ok: #7fc28b; --warn: #e5b85c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  header { padding: 14px 20px 0; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { border: 1px solid var(--line); border-bottom: none; background: transparent; color: var(--fg); padding: 6px 12px; border-radius: 6px 6px 0 0; cursor: pointer; font: inherit; }
+  nav button[aria-selected="true"] { background: var(--panel); font-weight: 600; }
+  main { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; min-height: calc(100vh - 100px); }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+  #list { border-right: 1px solid var(--line); overflow: auto; max-height: calc(100vh - 100px); }
+  #list .tools { padding: 8px; border-bottom: 1px solid var(--line); display: flex; gap: 6px; }
+  #list input { flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: inherit; }
+  #list .tools button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; font: inherit; }
+  .group { padding: 10px 12px 2px; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+  .item { display: block; width: 100%; text-align: left; border: none; background: transparent; color: var(--fg); padding: 5px 12px; cursor: pointer; font: inherit; }
+  .item:hover, .item:focus { background: var(--panel); outline: none; }
+  .item[aria-current="true"] { background: var(--panel); box-shadow: inset 3px 0 var(--accent); }
+  .item small { color: var(--muted); margin-left: 6px; }
+  #detail { padding: 18px 24px; overflow: auto; max-height: calc(100vh - 100px); background: var(--panel); }
+  #detail h2 { margin: 0 0 4px; font-size: 20px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 14px 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  code, pre { font: 13px/1.5 ui-monospace, monospace; }
+  pre { white-space: pre-wrap; border-top: 1px solid var(--line); padding-top: 12px; }
+  .state { display: inline-block; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); font-size: 13px; }
+  .state.sealed { color: var(--ok); border-color: var(--ok); }
+  .state.paused { color: var(--warn); border-color: var(--warn); }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>lexicon desk</h1>
+  <div class="sub" id="sub">Loading…</div>
+  <nav role="tablist" id="tabs"></nav>
+</header>
+<main>
+  <section id="list" aria-label="List"></section>
+  <section id="detail" aria-live="polite"></section>
+</main>
+<script src="desk-core.js"></script>
+<script>
+'use strict';
+const TABS = ['Words', 'Pull requests', 'Branches', 'Legacy'];
+const REPO_URL = 'https://github.com/Eaprime1/lexicon';
+const view = { tab: 0, pick: [0, 0, 0, 0], query: '', data: null };
+const $ = (id) => document.getElementById(id);
+const esc = (text) => String(text == null ? '' : text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (url) => (/^https:\/\/github\.com\//.test(url) ? url : '#');
+
+function rows() {
+  const data = view.data;
+  if (view.tab === 0) {
+    const q = view.query.trim().toLowerCase();
+    const order = ['action', 'modifier', 'check-in', 'nod', 'name', 'verb', 'seal-phrase', 'signum'];
+    const rank = (w) => (order.indexOf(w.kind) + 1) || order.length + 1;
+    const words = data.words.filter((w) => !q || [w.word, w.latin, w.job].some((t) => String(t).toLowerCase().includes(q)))
+      .map((w, i) => ({ w, i })).sort((a, b) => (q ? 0 : rank(a.w) - rank(b.w)) || a.i - b.i).map((x) => x.w);
+    const road = q ? [] : data.road.map((word) => words.find((w) => w.word === word)).filter(Boolean).map((w) => ({ group: 'ROAD', w }));
+    return road.concat(words.map((w) => ({ group: q ? `MATCHES (${words.length})` : w.kind.toUpperCase(), w })))
+      .map((r) => ({ group: r.group, label: r.w.word, note: r.w.mark, show: () => wordDetail(r.w) }));
+  }
+  if (view.tab === 1) {
+    return data.pulls.map((pr) => ({ group: 'OPEN', label: `#${pr.number} ${pr.title}`, note: pr.state, show: () => prDetail(pr) }));
+  }
+  if (view.tab === 2) {
+    return data.branches.map((b) => ({ group: b.remote ? 'ON GITHUB' : 'LOCAL', label: b.name.replace(/^origin\//, ''), note: `+${b.ahead} −${b.behind}`, show: () => branchDetail(b) }));
+  }
+  return data.legacy.map((r) => ({ group: r.path.split('/')[1], label: r.path.split('/').pop(), note: '', show: () => legacyDetail(r) }));
+}
+
+function wordDetail(w) {
+  const step = view.data.road.indexOf(w.word);
+  return `<h2>${esc(w.word)} <span class="muted">[${esc(w.mark)}] ${esc(w.kind)}</span></h2>
+    <dl><dt>Latin</dt><dd>${esc(w.latin)}</dd><dt>Job</dt><dd>${esc(w.job)}</dd>
+    <dt>Who calls it</dt><dd>${w.owner_only ? 'Owner only' : 'Anyone'}</dd><dt>Status</dt><dd>${esc(w.status)}</dd>
+    <dt>Road</dt><dd>${step >= 0 ? `Step ${step + 1} of ${view.data.road.length}` : 'Not on the road'}</dd>
+    <dt>Call</dt><dd>${view.data.triggers.includes(w.word) ? `<code>^^^${esc(w.word)}</code> starts a call` : 'Not a trigger word'}</dd></dl>`;
+}
+
+function stateClass(state) { return state === 'sealed' ? 'sealed' : state.startsWith('paused') ? 'paused' : ''; }
+
+function prDetail(pr) {
+  const calls = pr.cues.length
+    ? pr.cues.map((c) => `<li><code>^^^${esc([c.word].concat(c.words).join(' '))}</code> <span class="muted">· ${esc(c.by)} · ${esc(String(c.at).slice(0, 16).replace('T', ' '))}</span></li>`).join('')
+    : '<li class="muted">No ^^^ call yet</li>';
+  return `<h2>#${esc(pr.number)} ${esc(pr.title)}</h2>
+    <span class="state ${stateClass(pr.state)}">${esc(pr.state)}</span>${pr.draft ? ' <span class="state">draft</span>' : ''}
+    <dl><dt>Branch</dt><dd><code>${esc(pr.branch)}</code></dd><dt>Author</dt><dd>${esc(pr.author)}</dd>
+    <dt>Updated</dt><dd>${esc(pr.updated)}</dd><dt>On GitHub</dt><dd><a href="${esc(safeUrl(pr.url))}" rel="noopener">${esc(pr.url)}</a></dd></dl>
+    <h3>Calls</h3><ul>${calls}</ul>
+    ${pr.ignored ? `<p class="muted">${esc(pr.ignored)} owner-only call(s) by others are not counted.</p>` : ''}`;
+}
+
+function branchDetail(b) {
+  const short = b.name.replace(/^origin\//, '');
+  const pr = view.data.pulls.find((p) => p.branch === short);
+  return `<h2><code>${esc(short)}</code></h2>
+    <dl><dt>Tip</dt><dd><code>${esc(b.tip)}</code> · ${esc(b.date)}</dd><dt>Where</dt><dd>${b.remote ? 'On GitHub' : 'Local clone'}</dd>
+    <dt>Against ${esc(b.base)}</dt><dd>${esc(b.ahead)} ahead, ${esc(b.behind)} behind</dd>
+    <dt>Open PR</dt><dd>${pr ? `#${esc(pr.number)} (${esc(pr.state)})` : 'None'}</dd><dt>Last commit</dt><dd>${esc(b.subject)}</dd></dl>
+    <p class="muted">Branches here are as git saw them when the data was built. Deleting a branch is the owner's, after the seal.</p>`;
+}
+
+function legacyDetail(r) {
+  return `<h2>${esc(r.title)}</h2><p><a href="${REPO_URL}/blob/main/${esc(r.path)}" rel="noopener">${esc(r.path)}</a></p>
+    ${r.text ? `<pre>${esc(r.text)}</pre>` : ''}`;
+}
+
+function draw() {
+  const data = view.data;
+  $('sub').textContent = `${data.live ? 'Live from this computer' : 'Snapshot'} ${data.stamp} (Pacific) · master ${data.master.stamp}, ${data.master.count} words · ${data.pullsNote}`;
+  $('tabs').innerHTML = TABS.map((name, i) => `<button role="tab" aria-selected="${i === view.tab}" data-tab="${i}">${i + 1} ${esc(name)}</button>`).join('');
+  const list = rows();
+  const pick = Math.min(view.pick[view.tab], Math.max(0, list.length - 1));
+  let html = '<div class="tools">';
+  if (view.tab === 0) html += `<input id="q" type="search" placeholder="Search words, Latin, jobs" value="${esc(view.query)}">`;
+  if (view.tab === 1) html += '<button id="refresh">Refresh from GitHub</button>';
+  html += '</div>';
+  let group = '';
+  list.forEach((row, i) => {
+    if (row.group !== group) { group = row.group; html += `<div class="group">${esc(group)}</div>`; }
+    html += `<button class="item" data-i="${i}" aria-current="${i === pick}">${esc(row.label)}<small>${esc(row.note)}</small></button>`;
+  });
+  if (!list.length) html += `<p class="group">${view.tab === 1 ? 'No open pull requests.' : 'Nothing here.'}</p>`;
+  $('list').innerHTML = html;
+  $('detail').innerHTML = list.length ? list[pick].show() : '';
+  const q = $('q');
+  if (q) { q.oninput = () => { view.query = q.value; view.pick[0] = 0; draw(); $('q').focus(); $('q').setSelectionRange(q.value.length, q.value.length); }; }
+  const refresh = $('refresh');
+  if (refresh) refresh.onclick = refreshPulls;
+}
+
+async function refreshPulls() {
+  view.data.pullsNote = 'Reading GitHub…';
+  draw();
+  try {
+    view.data.pulls = await DeskCore.fetchPulls(fetch);
+    view.data.pullsNote = `Read from GitHub at ${new Date().toLocaleTimeString()}`;
+  } catch (error) {
+    view.data.pullsNote = `Could not read GitHub: ${error.message}`;
+  }
+  draw();
+}
+
+document.addEventListener('click', (event) => {
+  const tab = event.target.closest('[data-tab]');
+  if (tab) { view.tab = Number(tab.dataset.tab); draw(); return; }
+  const item = event.target.closest('[data-i]');
+  if (item) { view.pick[view.tab] = Number(item.dataset.i); draw(); }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.target.tagName === 'INPUT') return;
+  if (/^[1-4]$/.test(event.key)) { view.tab = Number(event.key) - 1; draw(); return; }
+  const count = rows().length;
+  if (event.key === 'ArrowDown' || event.key === 'j') view.pick[view.tab] = Math.min(count - 1, view.pick[view.tab] + 1);
+  else if (event.key === 'ArrowUp' || event.key === 'k') view.pick[view.tab] = Math.max(0, view.pick[view.tab] - 1);
+  else if (event.key === '/' && view.tab === 0) { event.preventDefault(); $('q').focus(); return; }
+  else return;
+  event.preventDefault();
+  draw();
+});
+
+fetch('data.json', { cache: 'no-store' })
+  .then((response) => { if (!response.ok) throw new Error(`data.json: ${response.status}`); return response.json(); })
+  .then((data) => { view.data = data; draw(); })
+  .catch((error) => { $('sub').textContent = `Could not load data.json (${error.message}). Run node scripts/desk.js serve, or node scripts/desk.js snapshot --write.`; });
+</script>
+</body>
+</html>

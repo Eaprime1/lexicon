@@ -7,7 +7,7 @@
     {
       "label": "lexicon: check (build + all tests)",
       "type": "shell",
-      "command": "node scripts/build.js --check && node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js",
+      "command": "node scripts/build.js --check && node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js scripts/desk.test.js scripts/desk-screen.test.js",
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
     },
@@ -33,6 +33,19 @@
       "label": "lex: tiers",
       "type": "shell",
       "command": "node scripts/lex.js tier",
+      "problemMatcher": []
+    },
+    {
+      "label": "desk: screen (words, pull requests, branches, legacy)",
+      "type": "shell",
+      "command": "node scripts/desk.js -i",
+      "problemMatcher": []
+    },
+    {
+      "label": "desk: web page on this computer (localhost:8787)",
+      "type": "shell",
+      "command": "node scripts/desk.js serve",
+      "isBackground": true,
       "problemMatcher": []
     },
     {

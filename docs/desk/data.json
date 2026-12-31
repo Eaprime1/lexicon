@@ -1,0 +1,589 @@
+{
+  "generated": "Built by scripts/desk.js from lexemes.json, git and GitHub; do not hand-edit.",
+  "stamp": "202612302354",
+  "master": {
+    "version": "1.1.0-candidate",
+    "stamp": "202612222302",
+    "count": 48
+  },
+  "road": [
+    "probatio",
+    "sigillum",
+    "coniunctio"
+  ],
+  "triggers": [
+    "probatio",
+    "renovata",
+    "sigillum",
+    "recensio",
+    "observatio"
+  ],
+  "words": [
+    {
+      "word": "claude",
+      "kind": "name",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Names the Claude contributor seat in caret calls.",
+      "owner_only": false
+    },
+    {
+      "word": "chatgpt",
+      "kind": "name",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Names the ChatGPT contributor seat in caret calls.",
+      "owner_only": false
+    },
+    {
+      "word": "gemini",
+      "kind": "name",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Names the Gemini contributor seat in caret calls.",
+      "owner_only": false
+    },
+    {
+      "word": "perplexity",
+      "kind": "name",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Names the Perplexity contributor seat in caret calls.",
+      "owner_only": false
+    },
+    {
+      "word": "unexusi",
+      "kind": "name",
+      "mark": "N",
+      "status": "marker",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Names the Unexusi contributor seat in caret calls.",
+      "owner_only": false
+    },
+    {
+      "word": "custos",
+      "kind": "name",
+      "mark": "N",
+      "status": "marker",
+      "latin": "Unconfirmed as a parser identity; the seed uses it as a navigo name.",
+      "job": "Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Addresses the custos seat in caret calls.",
+      "owner_only": false
+    },
+    {
+      "word": "omnes",
+      "kind": "name",
+      "mark": "N",
+      "status": "marker",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Addresses every contributor, each from its own seat.",
+      "owner_only": false
+    },
+    {
+      "word": "cuncti",
+      "kind": "name",
+      "mark": "N",
+      "status": "marker",
+      "latin": "Unconfirmed; parser identity, not a Latin lexeme.",
+      "job": "Dated marker of the old caret form, not a live name (owner's ruling 202612122035 PT). Since custos #557, ^^^ itself means everyone and the seats are claude, gemini, chatgpt, perplexity. Old job: Requests a project-wide read before adding an individual view.",
+      "owner_only": false
+    },
+    {
+      "word": "recensio",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Review or census; historical equivalence unconfirmed.",
+      "job": "Review the work, find discrepancies, and fix findings.",
+      "owner_only": false
+    },
+    {
+      "word": "ultima recensio",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Combination of seed glosses; historical phrase usage unconfirmed.",
+      "job": "The final review pass, not the seal: every finding is fixed or carried forward by name, with no new scope.",
+      "owner_only": false
+    },
+    {
+      "word": "probatio",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Examination or testing of proof; dictionary sense unconfirmed.",
+      "job": "The check every contributor runs before the seal; the owner calls it (^^^probatio), each seat reports pass or flags, and a clear check sets ready-for-oversight. It no longer seals (owner's ruling 202612120155).",
+      "owner_only": true
+    },
+    {
+      "word": "lustratio",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Review and presentation; historical equivalence unconfirmed.",
+      "job": "Optionally polish coherence, presentation, and provenance without changing scope.",
+      "owner_only": false
+    },
+    {
+      "word": "judicium",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Judgment; historical equivalence unconfirmed.",
+      "job": "Stop for a decision, give options and a recommendation, then wait for the owner.",
+      "owner_only": false
+    },
+    {
+      "word": "novissimum",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as the rear guard; dictionary sense unconfirmed.",
+      "job": "Close loose ends or carry them forward with a named owner and destination.",
+      "owner_only": false
+    },
+    {
+      "word": "cursus",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Course or path; historical equivalence unconfirmed.",
+      "job": "Run the remaining applicable stages in order and record their results.",
+      "owner_only": false
+    },
+    {
+      "word": "emenda",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed links this to emendare, to correct; dictionary claim unconfirmed.",
+      "job": "Repair what oversight flagged and report each finding's outcome.",
+      "owner_only": false
+    },
+    {
+      "word": "refice",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; seed glosses this as larger rework.",
+      "job": "Rework beyond an amendment; follow an existing plan or write one first.",
+      "owner_only": false
+    },
+    {
+      "word": "semina",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; seed glosses this as sowing.",
+      "job": "Write a handoff block so the work continues in a new conversation.",
+      "owner_only": false
+    },
+    {
+      "word": "sustine",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Unconfirmed; seed glosses this as holding back.",
+      "job": "A reserved action that currently sets no label and does not stop the seal.",
+      "owner_only": false
+    },
+    {
+      "word": "inspectio",
+      "kind": "action",
+      "mark": "N",
+      "status": "words-only",
+      "latin": "The seed links this to inspicere, to look into; dictionary claim unconfirmed.",
+      "job": "The oversight observer's review: re-check claims, score M1 to M8, and report flags or inspected.",
+      "owner_only": false
+    },
+    {
+      "word": "observatio",
+      "kind": "action",
+      "mark": "N",
+      "status": "words-only",
+      "latin": "Watching or observation; historical equivalence unconfirmed.",
+      "job": "Names the observation record left by an inspectio review.",
+      "owner_only": false
+    },
+    {
+      "word": "coniunctio",
+      "kind": "action",
+      "mark": "N",
+      "status": "words-only",
+      "latin": "Joining; historical equivalence unconfirmed.",
+      "job": "The owner's merge call, after gates are checked and any concern is ruled.",
+      "owner_only": true
+    },
+    {
+      "word": "prima",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as first; historical usage unconfirmed.",
+      "job": "Orient and make no changes.",
+      "owner_only": false
+    },
+    {
+      "word": "ultima",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as final; historical usage unconfirmed.",
+      "job": "Request the final stage without adding scope; does not itself mean merge. In a ^^^ call: the final pass, only the changes the work needs, no new development.",
+      "owner_only": false
+    },
+    {
+      "word": "suprema",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as highest or culminating; historical usage unconfirmed.",
+      "job": "Request an inspection-ready presentation; use sparingly.",
+      "owner_only": false
+    },
+    {
+      "word": "extrema",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as utmost care; historical usage unconfirmed.",
+      "job": "Request an exhaustive audit or root-cause analysis when risk warrants it.",
+      "owner_only": false
+    },
+    {
+      "word": "renovata",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as renewed or refreshed; historical usage unconfirmed.",
+      "job": "Refresh the current work on its present state; it may stand alone.",
+      "owner_only": false
+    },
+    {
+      "word": "expeditus",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as unencumbered or prompt; historical usage unconfirmed.",
+      "job": "Request a focused pass without lowering evidence or safety standards.",
+      "owner_only": false
+    },
+    {
+      "word": "confirmanda",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed links this to confirmare, to confirm; dictionary claim unconfirmed.",
+      "job": "With emenda, mark an unverifiable claim unconfirmed or support it with evidence.",
+      "owner_only": false
+    },
+    {
+      "word": "supplenda",
+      "kind": "modifier",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed links this to supplere, to supply; dictionary claim unconfirmed.",
+      "job": "With emenda, supply a missing step or name who it waits on.",
+      "owner_only": false
+    },
+    {
+      "word": "disponi",
+      "kind": "check-in",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed links this to disponere, to arrange or make available; dictionary claim unconfirmed.",
+      "job": "Ask whether a mission is open, in progress, or paused.",
+      "owner_only": false
+    },
+    {
+      "word": "petitio",
+      "kind": "check-in",
+      "mark": "N",
+      "status": "live",
+      "latin": "Request or claim; dictionary sense unconfirmed.",
+      "job": "Submit a plan, intent, approach, and completion check; wait for the owner's nod.",
+      "owner_only": false
+    },
+    {
+      "word": "placet",
+      "kind": "nod",
+      "mark": "N",
+      "status": "live",
+      "latin": "The seed glosses this as it pleases; dictionary sense unconfirmed.",
+      "job": "The owner's nod on a GitHub mission issue; the seed says it changes the in-progress label.",
+      "owner_only": true
+    },
+    {
+      "word": "annuit",
+      "kind": "nod",
+      "mark": "N",
+      "status": "words-only",
+      "latin": "The seed links this to annuere, to nod; dictionary claim unconfirmed.",
+      "job": "The owner's light nod on a Jira check-in; it permits work and sets nothing.",
+      "owner_only": true
+    },
+    {
+      "word": "ratihabitio",
+      "kind": "nod",
+      "mark": "N",
+      "status": "words-only",
+      "latin": "The seed links this to ratum habere, to hold as confirmed; dictionary claim unconfirmed.",
+      "job": "The owner's full ratification for larger developments; not the default and not parser-read.",
+      "owner_only": true
+    },
+    {
+      "word": "finalize",
+      "kind": "verb",
+      "mark": "N",
+      "status": "live",
+      "latin": "Not a Latin lexeme.",
+      "job": "Legacy manual seal cue, recognized by the parser as a verb.",
+      "owner_only": true
+    },
+    {
+      "word": "check",
+      "kind": "verb",
+      "mark": "N",
+      "status": "live",
+      "latin": "Not a Latin lexeme.",
+      "job": "Custos maintenance command addressed with the custos seat.",
+      "owner_only": false
+    },
+    {
+      "word": "concordance",
+      "kind": "verb",
+      "mark": "N",
+      "status": "live",
+      "latin": "Not a Latin lexeme.",
+      "job": "Custos maintenance command addressed with the custos seat.",
+      "owner_only": false
+    },
+    {
+      "word": "sync-labels",
+      "kind": "verb",
+      "mark": "N",
+      "status": "live",
+      "latin": "Not a Latin lexeme.",
+      "job": "Custos maintenance command addressed with the custos seat.",
+      "owner_only": false
+    },
+    {
+      "word": "ultima probatio",
+      "kind": "seal-phrase",
+      "mark": "N",
+      "status": "live",
+      "latin": "Combination of seed glosses; historical phrase usage unconfirmed.",
+      "job": "The older seal phrase; sigillum replaced it as the seal word (owner's ruling 202612120153). The parser still reads it. It does not merge the pull request.",
+      "owner_only": true
+    },
+    {
+      "word": "sigillum",
+      "kind": "action",
+      "mark": "N",
+      "status": "live",
+      "latin": "Seal; Latin sigillum. Project sense ruled by the owner.",
+      "job": "The seal word: the owner seals the package after a clear probatio (owner's ruling 202612120153). ^^^sigillum seals since custos #560, with finalize alone on its own line as the backup.",
+      "owner_only": true
+    },
+    {
+      "word": "signum",
+      "kind": "signum",
+      "mark": "L",
+      "status": "sibling",
+      "latin": "The seed glosses this as sign, mark, or seal; dictionary source unconfirmed.",
+      "job": "Umbrella name for project marks: records that say what was checked about work and by whom.",
+      "owner_only": false
+    },
+    {
+      "word": "Quill",
+      "kind": "signum",
+      "mark": "N",
+      "status": "sibling",
+      "latin": "Not a Latin lexeme; English mark name.",
+      "job": "Records provenance: where work came from and who carried it.",
+      "owner_only": false
+    },
+    {
+      "word": "Claim Mark",
+      "kind": "signum",
+      "mark": "N",
+      "status": "sibling",
+      "latin": "Not a Latin lexeme; English mark name.",
+      "job": "Records occupancy: the work is taken.",
+      "owner_only": false
+    },
+    {
+      "word": "Validation Mark",
+      "kind": "signum",
+      "mark": "N",
+      "status": "sibling",
+      "latin": "Not a Latin lexeme; English mark name.",
+      "job": "Records which named checks were run and passed.",
+      "owner_only": false
+    },
+    {
+      "word": "Witness Mark",
+      "kind": "signum",
+      "mark": "N",
+      "status": "sibling",
+      "latin": "Not a Latin lexeme; English mark name.",
+      "job": "Records that someone read a document; skimming is a reference, not a witness.",
+      "owner_only": false
+    },
+    {
+      "word": "Integrity Mark",
+      "kind": "signum",
+      "mark": "N",
+      "status": "sibling",
+      "latin": "Not a Latin lexeme; English mark name.",
+      "job": "Records that bytes match the sealed version, using a hash.",
+      "owner_only": false
+    },
+    {
+      "word": "Reference Mark",
+      "kind": "signum",
+      "mark": "N",
+      "status": "sibling",
+      "latin": "Not a Latin lexeme; English mark name.",
+      "job": "Records that a document was intentionally referenced; this is not built.",
+      "owner_only": false
+    }
+  ],
+  "pulls": [],
+  "pullsNote": "Read from GitHub at 202612302354.",
+  "branches": [
+    {
+      "name": "origin/chore/node-24",
+      "remote": true,
+      "tip": "b462d8e",
+      "date": "2026-12-31",
+      "subject": "check: run on Node 24; Node 20 reached end of life (202612302355)",
+      "ahead": 1,
+      "behind": 0,
+      "base": "origin/main"
+    },
+    {
+      "name": "origin/dependabot/github_actions/actions-0d991c6fca",
+      "remote": true,
+      "tip": "181199b",
+      "date": "2026-12-31",
+      "subject": "actions: bump the actions group with 2 updates",
+      "ahead": 1,
+      "behind": 4,
+      "base": "origin/main"
+    },
+    {
+      "name": "origin/legacy/pr-record-202612252305",
+      "remote": true,
+      "tip": "824697a",
+      "date": "2026-12-31",
+      "subject": "emenda: legacy record observatio fixes, add PR 13, correct the branch table (202612301851)",
+      "ahead": 0,
+      "behind": 3,
+      "base": "origin/main"
+    },
+    {
+      "name": "origin/main",
+      "remote": true,
+      "tip": "b24c823",
+      "date": "2026-12-30",
+      "subject": "Merge pull request #12 from Eaprime1/legacy/pr-record-202612252305",
+      "ahead": 0,
+      "behind": 0,
+      "base": "origin/main"
+    },
+    {
+      "name": "origin/repo-standard-20261227",
+      "remote": true,
+      "tip": "2cc8056",
+      "date": "2026-12-27",
+      "subject": "Repo Standard pilot: SECURITY, CODEOWNERS, PR template, Dependabot, STATE, driftwood",
+      "ahead": 0,
+      "behind": 5,
+      "base": "origin/main"
+    }
+  ],
+  "legacy": [
+    {
+      "path": "legacy/202612252305_pr-legacy/branches.md",
+      "title": "Branch table · 202612252305 (Pacific)",
+      "pr": null,
+      "text": "# Branch table · 202612252305 (Pacific)\n\nClub of Aces, 1/3 plank: working carbonite. Index: [index.md](index.md).\n\nChecked against `main` at 927abca. \"Safe after seal\" means: every line of\ncontent on the branch is on `main`, the PR page keeps the diff and reviews,\nand GitHub keeps the commits under `refs/pull/<n>/head`. Deleting is the\nowner's, after this record is sealed.\n\n| Branch | PR | Commits not on main | Recommendation | Reason |\n| --- | --- | --- | --- | --- |\n| `seed/custos-origin` | #2 | 0 | Safe after seal | Ancestor of `main` |\n| `copilot/copilot-setup-lexicon` | #1 | 0 | Safe after seal | Ancestor of `main` (is `main` at 87f606e) |\n| `fix/cue-parser-owner-fails-closed` | #3 | 0 | Safe after seal | Ancestor of `main` |\n| `claude/lexicon-triple-caret` | #4 | 0 | Safe after seal | Ancestor of `main`, via #1 |\n| `claude/refresh-parser-seed` | #6 | 3 by hash | Safe after seal | Squash-merged as 51b1152; final tree identical (`git diff` empty); commits kept in `refs/pull/6/head` |\n| `claude/project-thread-fsp6zr` | #7 | 0 | Safe after seal | Ancestor of `main` |\n| `lex/print-modes` | #8 | 0 | Safe after seal | Ancestor of `main` |\n| `lex/interactive` | #9 | 0 | Safe after seal | Ancestor of `main` |\n| `lex/drift` | #10 | 0 | Safe after seal | Ancestor of `main` |\n| `lex/master-rulings` | #11 | 0 | Safe after seal | Ancestor of `main` |\n| `legacy/pr-record-202612252305` | #12 (this record) | 2 | Keep until merged | Holds this record and the VS Code kit |\n| `repo-standard-20261227` | #13 | 0 | Safe after seal | Created Dec 27, merged Dec 30 (Pacific) as b179e7f; ancestor of `main`. Record: [pr-13.md](pr-13.md) |\n| `dependabot/github_actions/actions-0d991c6fca` | #14, open | 1 | Keep until #14 closes | Dependabot's first PR (from #13's `dependabot.yml`): bumps the two pinned actions. Not reviewed here |\n| `main` | | | Keep | The master |\n\nNo old branch needs to be kept for its content.\n\n~~Refreshed 202612301836 (Pacific) with `node scripts/legacy-branches.js`; the\nten old branches still read the same.~~ Correction 202612301851: that run read\nstale local copies of the branches (fetched without `--prune`). Checked with\n`git ls-remote` on GitHub: **the ten old branches were already deleted, on\nDec 27** (per `STATE.md` from #13), after this record was written on Dec 25.\nTheir pull requests still keep the commits under `refs/pull/<n>/head`. The\nrows above are kept as the record of what each branch held. Branches on GitHub\nat 202612301851: `main`, `legacy/pr-record-202612252305` (#12),\n`repo-standard-20261227` (#13, merged) and\n`dependabot/github_actions/actions-0d991c6fca` (#14).\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/index.md",
+      "title": "Lexicon pull request legacy record · 202612252305 (Pacific)",
+      "pr": null,
+      "text": "# Lexicon pull request legacy record · 202612252305 (Pacific)\n\nClub of Aces, 1/3 plank: a working carbonite, not a ruling. Written so that\nevery idea, missed step and lesson from lexicon's pull requests stays on record\nbefore the old PR branches are deleted. Merging this record is the owner's,\nunder `^^^probatio` and `^^^sigillum`. Deleting branches is the owner's, after\nthe seal.\n\nWorking in VS Code: see [../VSCODE.md](../VSCODE.md) for the tasks and\nCopilot prompts that help develop this record.\n\n## Marks\n\n- **[PR]** found in the pull request itself (description, commit, review,\n  comment or check), with where.\n- **[S]** a suggestion from this review (Claude), not in the pull request.\n- **[R]** carried from an earlier working record kept outside this repo (the\n  lexicon state report 202612120332 or the lex final review 202612222326).\n- Each finding was checked against `main` at 927abca on 202612252305.\n\n## What was read\n\n- 10 pull requests: #1, #2, #3, #4, #6, #7, #8, #9, #10, #11. There is no #5\n  on GitHub (not found as a pull request or an issue), so there is nothing to\n  keep for it. #13 was added on 202612301851, on the owner's ask.\n- 11 branches besides `main` when this record was written. A twelfth,\n  `repo-standard-20261227` (PR #13), appeared on Dec 27; #13 merged on\n  Dec 30 (Pacific) and has its own record, [pr-13.md](pr-13.md). The ten old\n  branches were deleted on GitHub on Dec 27, after this record was written;\n  see [branches.md](branches.md).\n- For each pull request: the description, every commit, every review and\n  review comment (the owner's `^^^observatio` notes, Copilot's review, the\n  free review bot), the checks, and the diff. Each branch was compared with\n  `main`.\n\n## Headline\n\n**Every branch's content is already on `main`.** Ten branches are ancestors\nof `main`. The eleventh old branch, `claude/refresh-parser-seed`, was squash-merged as\n51b1152; its three commits are not on `main` by hash, but its final tree is\nidentical to 51b1152 (`git diff 51b1152 origin/claude/refresh-parser-seed` is\nempty). Nothing unique would be lost by deleting any branch.\n\nDeleting a branch does not delete its pull request. GitHub keeps each pull\nrequest's commits under `refs/pull/<n>/head`, and the PR page keeps the diff,\nthe reviews and a Restore branch button.\n\n## Pull requests\n\n| # | Record | Branch | Merged (UTC) | Merge commit |\n| --- | --- | --- | --- | --- |\n| 1 | [Seed the master lexicon from custos](pr-01.md) | `copilot/copilot-setup-lexicon` | 2026-12-13 05:35 | 87f606e |\n| 2 | [Seed: custos origin files, Signum, Copilot instructions](pr-02.md) | `seed/custos-origin` | 2026-12-09 12:40 | 67ac5c7 |\n| 3 | [Seed cue-parser refuses cues with no author association](pr-03.md) | `fix/cue-parser-owner-fails-closed` | 2026-12-13 03:26 | 9e05768 |\n| 4 | [Move the master to the ^^^ call form; add sigillum](pr-04.md) | `claude/lexicon-triple-caret` | 2026-12-13 05:14 (into PR 1's branch) | ec9b86a |\n| 6 | [Refresh the seeded cue parser to custos main](pr-06.md) | `claude/refresh-parser-seed` | 2026-12-13 06:08 (squash) | 51b1152 |\n| 7 | [Propose a special lexeme group](pr-07.md) | `claude/project-thread-fsp6zr` | 2026-12-23 07:24 | 927abca |\n| 8 | [lex, a terminal word lookup (1 of 4)](pr-08.md) | `lex/print-modes` | 2026-12-23 07:18 | 977fd62 |\n| 9 | [lex -i, the interactive screen (2 of 4)](pr-09.md) | `lex/interactive` | 2026-12-23 07:18 | 2f6781d |\n| 10 | [lex drift, the carbonite check (3 of 4)](pr-10.md) | `lex/drift` | 2026-12-23 07:18 | 58b46d1 |\n| 11 | [Master to the Dec 2026 rulings; tiers; lex tier (4 of 4)](pr-11.md) | `lex/master-rulings` | 2026-12-23 07:18 | cf12591 |\n| 13 | [Repo Standard pilot](pr-13.md) (added 202612301851) | `repo-standard-20261227` | 2026-12-31 02:48 | b179e7f |\n\nThe branch table is in [branches.md](branches.md).\n\n## Open items, all pull requests together\n\n### Quick fixes (small, each fits one short PR, or one tier 2 PR together)\n\n1. **Noisy search.** `lex /con` prints 85 lines on `main`, because most Latin\n   senses say \"unconfirmed\". Search words and jobs by default, Latin senses on\n   request. [PR] #8 observatio, item 1.\n2. **Empty input reads as a miss.** `lex /` and `lex \"\"` say nothing matched\n   and exit 1. Print the usage instead. [PR] #8 observatio, item 2.\n3. **Road words listed twice on the screen.** The road words appear under ROAD\n   and again in their group, so the list looks longer than the master.\n   [PR] #9 observatio, item 2.\n4. **Clearer message for a JSON copy that is not a master copy.** On `main`,\n   `lex drift` on a JSON file whose entries have no `word` field lists every\n   master word as missing. Say \"not a lexemes.json copy\" instead.\n   [PR] #10 observatio, item 3.\n5. **Stale header in `.github/copilot-instructions.md`.** Its first comment\n   still reads \"Draft carbonite 202612090411 ... Goes in the repo ... in\n   Eric's seed commit\". Replace it with a current stamp line. [S]\n   **Done 202612301836** on this record's branch, with the VS Code kit.\n6. **The @-mention rule and the seed copies.** The rule bans writing `@claude`\n   and other seat handles in docs, but the read-only seed copies contain them.\n   Copilot raised this on #2 and nobody answered. Exempt verbatim copies under\n   `seed/`. [PR] #2 Copilot review comment.\n7. **Write the seed refresh rule down.** The instructions say files under\n   `seed/` are never edited, but the owner's practice since #3 and #6 is to\n   refresh a seed copy and its `SOURCE.md` row together, from a named custos\n   commit. Put that rule in the instructions so the next contributor does not\n   have to rediscover it. [PR] #3 and #6 review threads; [S] the wording.\n8. **Seat jobs say \"in caret calls\".** Under the ruled form a seat name comes\n   last in a `^^^` call and assigns the work. The four seat entries could say\n   that. [S]\n9. **CHANGELOG order.** The Unreleased list has the Dec 18 to 22 lines at the\n   top and the Dec 9 to 13 lines below in no set order. Newest first, or\n   grouped by date, would read better. [S]\n\n10. **`STATE.md` is stale** since #13 merged: it lists #12 and #13 as the open\n    PRs and calls the legacy review done. [S] #13 record.\n11. **Two PR description conventions:** the #13 template and the \"three short\n    lines\" in `.github/copilot-instructions.md`. Point one to the other. [S]\n12. **The PR template's road differs from the master's road.** [S] #13 record.\n\n### Words and rulings that wait on the owner\n\n- **Ruled, not yet in the master:** `tabula`, `curator`, `vigila` (the\n  curator's call) and `iter peractum`. [PR] #11 Judicium and observatio,\n  item 4. Before adding `vigila`, note that it has had two jobs: \"subscribe\n  and notify\" in `proposals/subscribe-word.md`, and \"one watching pass\" on the\n  custos branch `claude/latin-lexeme-expansion`. [R] state report, item 4.\n- **Open proposals:** `incipe`, nod overlap, `::seat`, the subscribe word, and\n  the special lexeme group (five Judicium questions in\n  `proposals/special-lexeme-group.md`). [PR] #1 and #7.\n- **Parked custos proposals (about 20 words)** on custos branch\n  `claude/latin-lexeme-expansion` were never copied into `proposals/` here.\n  [R] state report, plan step 5.\n- **LICENSE:** the only Repo Standard file still missing; the owner's choice.\n  [PR] #13.\n- **No release tag yet.** The setup plan said the owner tags v1.0.0 when\n  ready; no tag exists, and the master now reads 1.1.0-candidate. Tagging is\n  the owner's. [PR] #1 description (original prompt); [S] the reminder.\n- **Repo settings from the setup plan, not done:** the About box still reads\n  \"lexeme domus\" instead of the planned description, and `main` has no branch\n  protection, so `build-check` is not a required check. Settings are the\n  owner's. [PR] #1 description and Copilot review; [S]\n- **Branches stay after merge** because \"Automatically delete head branches\"\n  is off. With this legacy step in place, leaving it off is reasonable: a\n  branch goes only after its record is sealed. [S]\n- **Settled, kept for the record:** `probatio` stays owner only (sealed on\n  #11). `sigillum` is the seal word (ruled, entered on #4). The old caret names\n  stay as dated markers (#4).\n\n### Carbonites and other repos\n\n- The seed's Latin workflow docs and `SKILL.md` are still the custos 9be35f4\n  copies, older than custos #559. Refreshing them is its own step.\n  [PR] #6 description.\n- Custos still holds the old road, and its `latin-lexemes.txt` never mentions\n  `sigillum` (`lex drift seed/custos/docs/latin-lexemes.txt` reports it on\n  `main`). Custos needs its own PR. [PR] #10, #11.\n- Copies of `lexemes.json` in radix and hodie are behind 1.1.0-candidate.\n  Wire `lex drift` into their checks, one PR in each repo. [PR] #10 Judicium,\n  #11 observatio.\n- Turn custos's own word lists into checked carbonites of this master.\n  [R] state report, plan step 6.\n- The seed was copied without history; `git filter-repo` can add it later.\n  [PR] #2, `seed/custos/SOURCE.md`.\n\n### Process lessons\n\n- **The free review bot mostly skipped.** It posted 18 \"rate limit\n  exceeded\" notes and reviewed only part of the work. Either drop it or stop\n  counting on it. [PR] issue comments on #1, #3, #4, #6, #9, #10, #11; [S] the\n  advice.\n- **Cues here are read by people, not by a workflow.** Lexicon runs only\n  `check.yml`, so a `^^^` cue in this repo is not logged or acted on by a bot.\n  A misspelled cue (`^^^obsevatio prima` on #4) went by unflagged. A small\n  cue-record workflow, or a note in the README, would make that clear. [S]\n- **Stacked pull requests.** #4 targeted PR 1's branch; #9 to #11 stacked on\n  #8. Merge in order and use merge commits (not squash) to keep each diff\n  clean. [PR] #4, #9, #10, #11 descriptions; [R] lex final review.\n- **Under `^^^observatio`, draft and hold.** Observations were drafted, held\n  and posted on the owner's word; a push after an observation clears the\n  ticks. [PR] #8 to #11 observatio comments; [R] lex final review.\n\n## How to repeat this for custos and maw\n\n1. List every pull request (`gh api 'repos/<owner>/<repo>/pulls?state=all&per_page=100'`,\n   paging with `&page=N`) and every branch (`git branch -r`).\n2. For each branch, count commits not on main (`git rev-list --count\n   origin/main..<branch>`). If any, check whether a squash merge carried them:\n   `git diff <merge commit> <branch>` should be empty. A non-empty diff is\n   content to keep or move before deleting.\n3. For each pull request, read the description, commits, reviews, review\n   comments, issue comments and checks, then write one file with the same\n   headings as the files here, marking each finding [PR], [S] or [R].\n4. Check each finding against main before writing it as open.\n5. End with a branch table: safe to delete after the seal, or keep, and why.\n6. Open the record as a draft PR. The owner seals; then the owner deletes.\n\nCustos has hundreds of pull requests. There, start with the pull requests\nwhose branches still exist (those are the ones about to be deleted), and\ngroup the rest by month in one file each, rather than one file per PR.\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-01.md",
+      "title": "PR 1 · Seed the master lexicon from custos",
+      "pr": 1,
+      "text": "# PR 1 · Seed the master lexicon from custos\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `copilot/copilot-setup-lexicon`, head 87f606e, merged 2026-12-13 05:35 UTC by the owner with no merge commit (the branch already held `main`, so `main` moved to 87f606e). 15 files, +1791 −5.\n- Opened by Copilot from the setup plan; built on the seed from #2; took #4 into its branch before merging.\n- Reviews: owner `^^^observatio prima`; Copilot review (5 issues); owner `^^^probatio ultima claude`. Checks: build-check and GitGuardian passed.\n\n## What it did\nMade `lexemes.json` the master, with `schema/lexemes.schema.json`, the generated `docs/glossary.md` and `docs/quick-reference.txt`, `scripts/build.js` (dry run by default, `--write`, `--check`), the `check.yml` build check, `proposals/` for words waiting on the owner, and `CHANGELOG.md`.\n\n## Review findings and how each ended\n- Pin third-party actions to commit SHAs (Copilot, high). Fixed in eb7e1a5. [PR]\n- `ultima recensio` on the road had no entry (Copilot, medium). Fixed in 87f606e and f1e3eb8; the build now fails when a road stage or owner-only word has no entry. [PR]\n- `--check` threw on a malformed master instead of reporting schema errors (Copilot, medium). Fixed in f1e3eb8. [PR]\n- The description said the seed was missing (Copilot, low, twice). Description rewritten. [PR]\n\n## Ideas raised, not carried forward\n- The setup plan has the owner tag **v1.0.0** when ready. No tag exists; the master is now 1.1.0-candidate. [PR] description, original prompt.\n- The plan's first step was to open an issue with the first-PR prompt and assign it to Copilot. The repo has no issues; the prompt ended up in this PR's description instead. Harmless, but the issue route was never used. [PR] description; [S]\n- The plan proposed a 181-character repo About text. The About box still reads \"lexeme domus\" (checked 202612252305). [PR] description; [S]\n- Copilot's review said to pin the actions \"before making this workflow the repository's required check\". The actions were pinned, but `main` has no branch protection, so the build check is not required. [PR] review comment; [S]\n\n## Missed details or steps\n- Four proposals from this PR's Judicium are still open: `incipe`, nod overlap, `::seat`, subscribe word. [PR] `proposals/`\n- Six of the free review bot's notes on this PR are rate-limit skips, so it never reviewed the master itself. [PR] issue comments\n\n## Quick fixes or additions\n- `.github/copilot-instructions.md` still opens with the draft header from 202612090411. [S] (index quick fix 5)\n\n## On the branch, not on main\nNothing. The branch head is on `main`.\n\n## Open questions\n- Set the About text from the plan?\n- Make `build-check` a required check on `main`?\n- Tag v1.0.0, tag v1.1.0 when the candidate is sealed, or skip tags? Owner's call.\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-02.md",
+      "title": "PR 2 · Seed: custos origin files, Signum from b908634, Copilot instructions",
+      "pr": 2,
+      "text": "# PR 2 · Seed: custos origin files, Signum from b908634, Copilot instructions\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `seed/custos-origin`, head 4bac1c5, merged 2026-12-09 12:40 UTC as 67ac5c7. 10 files, +1223.\n- Reviews: Copilot (2 issues); the free review bot said LGTM. Checks: Copilot reviewer and GitGuardian passed.\n\n## What it did\nCopied the custos origin files into `seed/custos/` (quick reference, glossary, v2, conversation seed, `cue-parser.js`, the latin-workflow `SKILL.md`, all from custos 9be35f4), plus `signum.md` and its patch from custos commit b908634 (never merged in custos), and added `.github/copilot-instructions.md`. `SOURCE.md` names each file's commit. Checked for keys, home paths and location data before the push. [PR]\n\n## Review findings and how each ended\n- **Missing author metadata let non-owners trigger cues** (Copilot). Carried forward: fixed in custos #556 and refreshed here by #3. [PR] review comment on `cue-parser.js`\n- **The @-mention ban conflicts with the read-only seed copies**, which contain `@claude`. Never answered; the rule on `main` still has no exemption. [PR] review comment on `.github/copilot-instructions.md`\n\n## Ideas raised, not carried forward\n- `SOURCE.md` says the seed was copied without history and `git filter-repo` can add it later. Not done; owner's call. [PR]\n\n## Missed details or steps\n- Signum lives here from a custos commit that never merged in custos, so lexicon is ahead of custos on Signum. Worth keeping in mind when custos is brought up to the master. [R] state report, item 5\n\n## Quick fixes or additions\n- Exempt verbatim copies under `seed/` from the @-mention rule. [PR] Copilot; [S] wording (index quick fix 6)\n\n## On the branch, not on main\nNothing.\n\n## Open questions\n- Add the custos history with `git filter-repo`, or leave the seed as plain copies?\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-03.md",
+      "title": "PR 3 · Seed cue-parser: refuse cues when no author association is given",
+      "pr": 3,
+      "text": "# PR 3 · Seed cue-parser: refuse cues when no author association is given\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `fix/cue-parser-owner-fails-closed`, head a2a9a2d, merged 2026-12-13 03:26 UTC as 9e05768. 2 files, +4 −2.\n- Reviews: owner `observatio prima` (written without carets); Copilot (1 issue); the free review bot said LGTM on the second try. Check: GitGuardian passed (no build check ran on this branch).\n\n## What it did\n`notOwner` no longer exempts an undefined association, so a call with no author association is skipped as \"not owner\". The seed copy was refreshed from custos #556 (16e6d8a) byte for byte, and `SOURCE.md` names 16e6d8a. [PR]\n\n## Review findings and how each ended\n- Copilot: the PR edited a read-only seed copy ahead of custos. The owner's plan: wait for custos #556, then refresh the copy and `SOURCE.md` together. Done in a2a9a2d. [PR]\n\n## Ideas raised, not carried forward\n- The earlier state report leaned toward closing this PR and letting the next seed refresh carry the fix. The owner chose to wait and merge instead; that choice became the refresh rule. [R] state report, plan step 1\n\n## Missed details or steps\n- The refresh rule (\"refresh the seed copy and its `SOURCE.md` row together, from a named custos commit\") is still written only in review threads, not in `.github/copilot-instructions.md`. [S] (index quick fix 7)\n- The owner's cue here was written `observatio prima` with no carets, before the `^^^` form was ruled. It is part of the record of how the cue form grew. [PR]\n\n## On the branch, not on main\nNothing.\n\n## Open questions\nNone.\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-04.md",
+      "title": "PR 4 · Move the master to the ^^^ call form; add sigillum",
+      "pr": 4,
+      "text": "# PR 4 · Move the master to the ^^^ call form; add sigillum\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `claude/lexicon-triple-caret`, head ec9b86a, merged 2026-12-13 05:14 UTC into PR 1's branch (`copilot/copilot-setup-lexicon`), not into `main`; it reached `main` with #1. 8 files, +210 −54.\n- Reviews: free review bot (one nit, then four rate-limit skips); owner `^^^obsevatio prima` (misspelled); Copilot (1 issue); owner `^^^observatio ultima claude`; owner `^^^probatio ultima claude` twice. Checks: build-check and GitGuardian passed.\n\n## What it did\nNotation `call_sigil` became `^^^`, with `call_form`, `triggers` and `seats` (required by the schema). `ultima` gained its final-pass meaning. `sigillum` entered as the seal word on the owner's ruling. The build writes the new HOW TO CALL lines; docs regenerated; Copilot instructions and CHANGELOG updated. Old caret names kept as dated markers (dd8f9c0). [PR]\n\n## Review findings and how each ended\n- Unused `names` variable in `build.js` (review bot nit). Fixed in 8165c72. [PR]\n- The probatio–sigillum proposal recorded a ruling but kept a pre-ruling Judicium (Copilot). Fixed in ec9b86a: the old Judicium is headed as pre-ruling, with a Ruling section below. [PR]\n\n## Judicium raised here and how it ended\n- `sigillum` had `parser: false` because the seed parser predated custos #557. Settled by #6 (seed refreshed; now `parser: true`). [PR]\n- The old caret names (`omnes`, `cuncti`, `unexusi`, `custos`). Settled: kept as dated markers. [PR]\n\n## Missed details or steps\n- The owner's first cue here was spelled `^^^obsevatio`. Nothing flagged it, because no workflow reads cues in this repo. A typo check in a cue-record workflow would catch it. [PR] review; [S]\n- Targeting another PR's branch worked, but it meant this PR's merge did not show on `main` until #1 merged. Worth a line in the PR process notes. [S]\n\n## Quick fixes or additions\n- The seat entries' jobs still say \"in caret calls\"; under the ruled form a seat name comes last and assigns the work. [S] (index quick fix 8)\n\n## On the branch, not on main\nNothing.\n\n## Open questions\nNone.\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-06.md",
+      "title": "PR 6 · Refresh the seeded cue parser to custos main",
+      "pr": 6,
+      "text": "# PR 6 · Refresh the seeded cue parser to custos main\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `claude/refresh-parser-seed`, head 8a9262e, **squash-merged** 2026-12-13 06:08 UTC as 51b1152. 7 files, +89 −26.\n- Reviews: owner `^^^observatio prima`; Copilot (2 issues); owner `^^^observatio ultima claude` and `^^^probatio ultima claude`. Three free review bot skips. Checks: build-check and GitGuardian passed.\n\n## What it did\nCopied `cue-parser.js` from custos `main` at b9d2e67 (after #557, #558, #559); `SOURCE.md` records the new commit and keeps the earlier refresh in the same row. `build.js` also reads the parser's `TRIGGERS`. `sigillum` and `observatio` now read `parser: true`. Docs regenerated. [PR]\n\n## Review findings and how each ended\n- Refresh stamp written in UTC (Copilot). Fixed in 6be2040: Pacific. [PR]\n- Overwriting a read-only seed file loses the earlier snapshot (Copilot). Left as is, with the reason: the earlier copy stays in git history and `SOURCE.md` keeps each refresh. This is the owner's refresh rule from #3. [PR]\n\n## Ideas raised, not carried forward\n- **The other seed copies are still the custos 9be35f4 copies** (the Latin workflow docs and `SKILL.md`), older than custos #559. \"Refreshing them is a separate step if wanted.\" Not done. [PR] description\n- Copilot's point has a softer form worth keeping: a seed refresh could keep the previous copy under a dated name in `seed/` instead of relying on git history alone. Nothing is deleted either way; this would just make the earlier copy visible without git. [PR] Copilot; [S]\n\n## Missed details or steps\n- The \"not read by the parser\" list after this PR is `inspectio`, `coniunctio`, `annuit`, `ratihabitio`. Whether any of these should be taught to the parser was not asked. [PR] description; [S]\n\n## On the branch, not on main\nThe three commits (7c918a2, 6be2040, 8a9262e) are not on `main` by hash, because the PR was squash-merged. Their final tree is identical to 51b1152 (`git diff` is empty), and GitHub keeps them under `refs/pull/6/head`. No content would be lost.\n\n## Open questions\n- Refresh the seed docs and `SKILL.md` to current custos `main`?\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-07.md",
+      "title": "PR 7 · Propose a special lexeme group (handoff from the maw)",
+      "pr": 7,
+      "text": "# PR 7 · Propose a special lexeme group (handoff from the maw)\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `claude/project-thread-fsp6zr`, head d008eb0, merged 2026-12-23 07:24 UTC as 927abca (the newest commit on `main`). 1 file, +50.\n- Reviews: free review bot LGTM; owner `^^^observatio`, then `^^^probatio` and `^^^sigillum`. Checks: build-check and GitGuardian passed.\n\n## What it did\nAdded `proposals/special-lexeme-group.md` (1/3 plank): the owner's 2026-12-13 idea for a special group of lexemes (threshold, sanctuary, process words), handed from the maw. Nothing in the master, schema or parser changed. [PR]\n\n## Ideas raised, not carried forward\nAll five Judicium questions in the file are still open: which layer the group lives in, a schema `group` field, parser safety (recommendation: `parser: false`, out of any call list until ruled), a Latin check, and the boundary with the healing repo. [PR]\n\n## Missed details or steps\n- Several candidate words are marked \"Latin quality unconfirmed\" and some are English or mixed (for example \"Status Naught\", \"Campus Sparstone\"). The proposal's own rule is to mark these [N]; a Latin check is the next step before any of them enters the master. [PR] proposal text; [S]\n- This PR was opened Dec 14 and merged Dec 23, after the lex stack; the branch name is a session name, not a topic name. A topic name (for example `proposals/special-lexeme-group`) would make the branch list easier to read. [S]\n\n## On the branch, not on main\nNothing.\n\n## Open questions\nThe five Judicium questions above.\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-08.md",
+      "title": "PR 8 · Add lex, a terminal word lookup (lex 1 of 4)",
+      "pr": 8,
+      "text": "# PR 8 · Add lex, a terminal word lookup (lex 1 of 4)\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `lex/print-modes`, head 05adec4, merged 2026-12-23 07:18 UTC as 977fd62. 6 files, +284 −1.\n- Reviews: free review bot LGTM; owner `^^^observatio`; observation posted on the owner's word; owner `^^^probatio` and `^^^sigillum`. Checks: build-check and GitGuardian passed.\n\n## What it did\n`node scripts/lex.js` prints the whole card; `lex <word>` one word; `lex road` the road; `lex /text` searches. Reads `lexemes.json` directly and writes nothing. 9 tests; `build.js` exports its helpers and runs `main()` only when called directly. [PR]\n\n## Observation items and how each ended\n1. Search is noisy. **Open.** On `main`, `lex /con` prints 85 lines. [PR] (index quick fix 1)\n2. Empty input reads as a miss. **Open.** On `main`, `lex /` and `lex \"\"` exit 1. [PR] (index quick fix 2)\n3. What holds: tests, `--check`, `lex | head` closes cleanly. [PR]\n4. Stack note: fixes 1 and 2 better as a small follow-up after the stack merged. [PR]\n\n## Judicium raised here and how it ended\n- The plan's PR 1 (a word file) was already `lexemes.json`, so the mission started at print modes. Settled. [PR]\n- Node instead of Python and curses, to match the repo rule. Settled. [PR]\n- `lex tier` left out until the tiers were in the master. Settled by #11. [PR]\n- The master still had the old road. Settled by #11. [PR]\n\n## Missed details or steps\n- `lex` runs as `node scripts/lex.js`; the README gives an alias, but there is no `bin` entry or `package.json`, so it cannot be installed on the PATH with npm. [R] lex final review; [S] the `bin` idea.\n\n## On the branch, not on main\nNothing.\n\n## Open questions\n- One tier 2 PR for quick fixes 1 to 4 together, or one each?\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-09.md",
+      "title": "PR 9 · Add lex -i, the interactive screen (lex 2 of 4)",
+      "pr": 9,
+      "text": "# PR 9 · Add lex -i, the interactive screen (lex 2 of 4)\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `lex/interactive`, head 0b43450, merged 2026-12-23 07:18 UTC as 2f6781d. 6 files, +403 −15. Stacked on #8.\n- Reviews: free review bot LGTM, then one rate-limit skip; owner `^^^observatio`; observation posted on the owner's word; one fix pushed on the owner's word; owner `^^^probatio` and `^^^sigillum`. Checks: build-check and GitGuardian passed.\n\n## What it did\n`lex -i` opens a two-pane screen: road and word groups on the left, the chosen word on the right; arrows or `j`/`k`, `/` search, `r` road, `q` quit. 10 tests. [PR]\n\n## Observation items and how each ended\n1. Terminal left in screen mode on a crash. **Fixed** in 0b43450 (always restores the terminal; +3 tests). [PR]\n2. Road words show twice. **Open.** [PR] (index quick fix 3)\n3. Short terminals cut the bottom fields of long words. Known; `lex <word>` prints them all. [PR]\n\n## Ideas raised, not carried forward\n- The plan's sketch had a `t` tiers key and a \"Call:\" line; the screen has neither. `lex tier` covers tiers from the command line. [PR] Judicium; [R] lex final review\n- A short terminal could scroll the right pane instead of cutting it. [S]\n\n## On the branch, not on main\nNothing.\n\n## Open questions\n- Add a `t` key now that tiers are in the master?\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-10.md",
+      "title": "PR 10 · Add lex drift, the carbonite check (lex 3 of 4)",
+      "pr": 10,
+      "text": "# PR 10 · Add lex drift, the carbonite check (lex 3 of 4)\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `lex/drift`, head af28ab5, merged 2026-12-23 07:18 UTC as 58b46d1. 7 files, +259 −3. Stacked on #9.\n- Reviews: owner `^^^observatio`; observation posted on the owner's word; one fix pushed on the owner's word; owner `^^^probatio` and `^^^sigillum`. Two free review bot skips. Checks: build-check and GitGuardian passed.\n\n## What it did\n`lex drift <path>` compares a copy with the master: a JSON copy (words missing, extra or changed), a generated doc (line by line), or plain text (master words it never mentions). Exit 0 no drift, 1 drift, 2 unreadable. 7 tests. [PR]\n\n## Observation items and how each ended\n1. Merge order (base was #9's branch). Merged in order 8, 9, 10, 11. [PR]\n2. Plain text check matched inside other words. **Fixed** in af28ab5 (whole-word match; +1 test). [PR]\n3. A JSON copy with no `word` fields reports every word missing. **Open.** Confirmed on `main`. [PR] (index quick fix 4)\n\n## Ideas raised, not carried forward\n- **Wire `lex drift` into radix and hodie** (and later custos), each in its own repo's PR. Not done. [PR] Judicium\n- The plain text check cannot see an extra or changed meaning in a free-form list. Known limit. [PR] Judicium\n- A first finding stands on `main`: `lex drift seed/custos/docs/latin-lexemes.txt` reports `sigillum` not mentioned. [PR]\n\n## Missed details or steps\n- `lex drift` is not run in this repo's own `check.yml` against anything. A check that runs it on the generated docs would be a cheap self-test. [S]\n\n## On the branch, not on main\nNothing.\n\n## Open questions\n- Which repo gets `lex drift` first: radix, hodie or custos?\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-11.md",
+      "title": "PR 11 · Master to the Dec 2026 rulings; add tiers and lex tier (lex 4 of 4)",
+      "pr": 11,
+      "text": "# PR 11 · Master to the Dec 2026 rulings; add tiers and lex tier (lex 4 of 4)\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612252305 (Pacific). Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `lex/master-rulings`, head b6a10ae, merged 2026-12-23 07:18 UTC as cf12591. 11 files, +234 −26. Stacked on #10.\n- Reviews: owner `^^^observatio`; observation posted on the owner's word; free review bot LGTM; owner `^^^probatio` and `^^^sigillum`. Checks: build-check and GitGuardian passed.\n\n## What it did\nRoad `probatio > sigillum > coniunctio` with the emenda loop and no opus label; earlier road kept in `road.previous`. `probatio` is the check and no longer seals; `sigillum` is the seal; `ultima probatio` kept as the older phrase. Tiers 2, 3, 5, 7 in the master, schema, docs and `lex tier`. Version 1.1.0-candidate, stamp 202612222302. [PR]\n\n## Observation and Judicium items and how each ended\n- Who may call `probatio`. **Settled:** owner only, as sealed. [PR]\n- `inspectio` is no longer a road step; it stays an entry and a gate for tiers 5 and 7. Settled. [PR]\n- **Ruled but not added:** `tabula`, `curator`, `vigila` (the curator's call), `iter peractum`. **Open.** [PR] (see the `vigila` note in the index)\n- Custos still holds the old road and no `sigillum`. **Open**, a custos PR. [PR]\n- Copies in radix and hodie are behind. **Open**, expected; that is what `lex drift` is for. [PR]\n\n## Missed details or steps\n- 1.1.0-candidate is sealed and merged, but the version still says \"candidate\" and there is no tag. Whether sealing makes it 1.1.0 is not written anywhere. [S]\n\n## On the branch, not on main\nNothing.\n\n## Open questions\n- Drop \"-candidate\" now that it is sealed, and tag?\n- Add the four ruled words in one PR, after confirming which job `vigila` has?\n"
+    },
+    {
+      "path": "legacy/202612252305_pr-legacy/pr-13.md",
+      "title": "PR 13 · Repo Standard pilot for lexicon",
+      "pr": 13,
+      "text": "# PR 13 · Repo Standard pilot for lexicon\n\nClub of Aces, 1/3 plank: working carbonite, stamp 202612301851 (Pacific), added to this record on the owner's ask. Marks: [PR] found in the pull request, [S] suggestion from this review, [R] earlier working record. Index: [index.md](index.md).\n\n- Branch `repo-standard-20261227`, head 2cc8056, merged 2026-12-31 02:48 UTC by the owner as b179e7f. 7 files, +117. Opened after this record was first written.\n- Reviews: owner `^^^observatio`; an observation comment (oversight observer, posted from the owner's account); owner `^^^probatio and sigillum`; a probatio note before the merge. Checks: build-check and GitGuardian passed.\n\n## What it did\nPiloted the system-wide Repo Standard (custos PR 569): `SECURITY.md`, `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/dependabot.yml` (weekly, grouped updates of the two pinned actions in `check.yml`), `.gitignore`, `STATE.md` and `driftwood/README.md`. No change to the master, build or scripts. [PR]\n\n## Review findings and how each ended\n- Every claim in the description was re-checked on the head and held, except one: CODEOWNERS \"lists you on every PR\" only partly holds, because GitHub never asks a PR's author to review their own PR. The wording was corrected in custos PR 569, not here. [PR] observation comment\n- Private vulnerability reporting was already on, so the `SECURITY.md` link works now. [PR] observation comment\n\n## Ideas raised, not carried forward\n- **LICENSE:** still the owner's choice; the only item `certified_ready.sh` reported missing. [PR] description and observation\n- **Prima-clock stamps** on `SECURITY.md`, `driftwood/README.md` and the PR template were left out, because the template files are meant to be copied unchanged. Owner's call. [PR] observation\n\n## Missed details or steps\n- **`STATE.md` went stale at merge.** It says the open PRs are \"the legacy review (PR 12) and this standard PR\", and \"Legacy review done? yes (PR 12)\". After the merge, the open PRs are #12 and #14 (Dependabot), and PR 12 is not merged yet. [S], checked 202612301851\n- **Two PR description conventions now exist.** The new template asks for Intent / What Arrived / Resonance and a file review; `.github/copilot-instructions.md` still asks for \"what you changed, why, and how you checked it (three short lines)\". One should point to the other. [S]\n- **The template's road differs from the master's.** The template shows prima → recensio → probatio → sigillum → merge (\"usual way, not a rule\"); the master's road since #11 is probatio > sigillum > coniunctio with the emenda loop, and `prima` is a modifier there, not a step. Worth aligning, or saying in the template that the master's road is the rule. [S]\n- **Dependabot's first PR is open:** #14 bumps the two pinned actions. Check that the pins stay commit SHAs with the version in a comment, as #1 set them. [S]\n\n## On the branch, not on main\nNothing. The branch tip is an ancestor of `main`.\n\n## Open questions\n- Which LICENSE?\n- Should `STATE.md` be updated in its own small PR, or by whatever next touches it?\n"
+    }
+  ]
+}

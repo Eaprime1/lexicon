@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add the desk: one read-only view of the work in this repository, in the
+  terminal (`node scripts/desk.js -i`, or `lex desk`, with `lex -i` as its
+  first tab) and as a web page (`docs/desk/`, served locally with
+  `node scripts/desk.js serve` or published from `docs/desk/data.json`). It
+  shows the words, open pull requests with their `^^^` calls and state,
+  branches, and legacy records. `lex -i`'s terminal loop is now a shared
+  `runTerminal` (202612302355).
 - Add a VS Code kit for the legacy record: read-only tasks, four Copilot Chat
   prompt files, and `scripts/legacy-branches.js`, which tells whether each
   branch's content is on main, squash merges included (202612301836).

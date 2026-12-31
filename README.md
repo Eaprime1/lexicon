@@ -35,9 +35,33 @@ It writes nothing and needs only Node.js.
 To type just `lex`, add an alias such as
 `alias lex='node ~/lexicon/scripts/lex.js'` to your shell profile, with the
 path to your clone. Tests:
-`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js`.
+`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js scripts/desk.test.js scripts/desk-screen.test.js`.
 In VS Code, the same checks and these lookups are tasks: see
 [legacy/VSCODE.md](legacy/VSCODE.md).
+
+## Work the repository: the desk
+
+The desk shows the work in one place: the master's words, the open pull
+requests with their `^^^` calls and where each stands, the branches, and the
+legacy records. It reads only, needs only Node.js, and has two faces.
+
+- **Terminal:** `node scripts/desk.js -i` (or `lex desk`). Tab 1 is `lex -i`
+  itself; `2` pull requests, `3` branches, `4` legacy. Arrow keys move,
+  PgUp/PgDn read a long record, `u` re-reads GitHub, `q` quits.
+  `node scripts/desk.js` prints the same as a summary.
+- **Web page, on this computer:** `node scripts/desk.js serve`, then open
+  http://localhost:8787. Each load is built fresh from this clone and GitHub.
+- **Web page, published:** `docs/desk/index.html` reads `docs/desk/data.json`.
+  `node scripts/desk.js snapshot` says what that file would hold;
+  `snapshot --write` writes it. If GitHub Pages serves `docs/`, the page is at
+  `/desk/`, and its **Refresh from GitHub** button reads the pull requests live.
+
+Add `--offline` to skip GitHub. `GITHUB_TOKEN`, if set, raises GitHub's rate
+limit and is never written. Cue rules live in one file,
+`docs/desk/desk-core.js`, used by both faces: a call is `^^^` and a trigger
+word (probatio, renovata, sigillum, recensio, observatio) at the start of a
+line, and owner-only calls count only from the owner. Branches are as git sees
+them, so run `git fetch --prune` first.
 
 ## Build and check
 
