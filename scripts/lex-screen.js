@@ -147,22 +147,25 @@ function handleKey(master, state, key, listHeight = 20) {
   return state;
 }
 
-// Run the screen in the terminal. Returns an exit code.
+// Run a screen app in the terminal. Returns a promise of the exit code.
+// app = { name, initial, render(state, cols, rows), handleKey(state, key, rows) }.
+// options.onStart(update) runs once the screen is up; update(fn) changes the state
+// from outside (for data that arrives later) and redraws.
 // The terminal is always given back (raw mode off, cursor shown, normal screen): on q, on an error
 // while drawing, on a kill signal, and when the process exits for any other reason.
-function start(master, input = process.stdin, output = process.stdout, options = {}) {
+function runTerminal(app, input = process.stdin, output = process.stdout, options = {}) {
   if (!input.isTTY || !output.isTTY) {
-    process.stderr.write('lex -i needs an interactive terminal. Try lex, lex <word> or lex road.\n');
+    process.stderr.write(`${app.name} needs an interactive terminal. ${app.hint || ''}\n`);
     return Promise.resolve(2);
   }
   const exit = options.exit || ((code) => process.exit(code));
   return new Promise((resolve) => {
-    let state = initialState();
+    let state = app.initial;
     let restored = false;
     const size = () => ({ cols: output.columns || 80, rows: output.rows || 24 });
     const draw = () => {
       const { cols, rows } = size();
-      output.write(`\x1b[H${render(master, state, cols, rows).join('\r\n')}\x1b[J`);
+      output.write(`\x1b[H${app.render(state, cols, rows).join('\r\n')}\x1b[J`);
     };
     const restore = () => {
       if (restored) return;
@@ -186,16 +189,21 @@ function start(master, input = process.stdin, output = process.stdout, options =
       restore();
       resolve(code);
     };
-    const onKey = (_text, key) => {
-      if (!key) return;
+    const safely = (step) => {
       try {
-        state = handleKey(master, state, key, size().rows - 2);
+        step();
         if (state.quit) finish(0);
-        else draw();
+        else if (!restored) draw();
       } catch (error) {
         finish(1);
-        process.stderr.write(`lex -i stopped: ${error.message}\n`);
+        process.stderr.write(`${app.name} stopped: ${error.message}\n`);
       }
+    };
+    const onKey = (_text, key) => {
+      if (!key) return;
+      safely(() => {
+        state = app.handleKey(state, key, size().rows - 2);
+      });
     };
     process.once('exit', restore);
     for (const [signal, handler] of signalHandlers) process.once(signal, handler);
@@ -205,13 +213,27 @@ function start(master, input = process.stdin, output = process.stdout, options =
     output.write('\x1b[?1049h\x1b[?25l');
     input.on('keypress', onKey);
     output.on('resize', draw);
-    try {
-      draw();
-    } catch (error) {
-      finish(1);
-      process.stderr.write(`lex -i stopped: ${error.message}\n`);
+    safely(() => {});
+    if (options.onStart) {
+      options.onStart((change) => {
+        if (!restored) safely(() => {
+          state = change(state);
+        });
+      });
     }
   });
 }
 
-module.exports = { items, render, handleKey, initialState, start };
+// Run lex -i in the terminal. Returns an exit code.
+function start(master, input = process.stdin, output = process.stdout, options = {}) {
+  const app = {
+    name: 'lex -i',
+    hint: 'Try lex, lex <word> or lex road.',
+    initial: initialState(),
+    render: (state, cols, rows) => render(master, state, cols, rows),
+    handleKey: (state, key, rows) => handleKey(master, state, key, rows),
+  };
+  return runTerminal(app, input, output, options);
+}
+
+module.exports = { items, render, handleKey, initialState, start, runTerminal, fit };

@@ -16,6 +16,7 @@ const USAGE = [
   '       lex tier [2|3|5|7]   the paperwork tiers, or one tier',
   '       lex /<text>          search words, Latin senses and jobs',
   '       lex -i               the interactive screen (q quits)',
+  '       lex desk             the desk: lex -i plus pull requests, branches, legacy',
   '       lex drift <path>     compare a copy with the master and list what differs',
   '       lex --help           this help',
 ].join('\n');
@@ -177,6 +178,13 @@ function main() {
   if (args.length === 1 && ['-i', '--interactive'].includes(args[0])) {
     // Loaded here, not at the top, because lex-screen.js requires this file.
     require('./lex-screen.js').start(master).then((code) => {
+      process.exitCode = code;
+    });
+    return;
+  }
+  if (args[0] === 'desk') {
+    // The desk screen: lex -i as tab 1, then pull requests, branches and legacy records.
+    require('./desk-screen.js').start({ offline: args.includes('--offline') }).then((code) => {
       process.exitCode = code;
     });
     return;

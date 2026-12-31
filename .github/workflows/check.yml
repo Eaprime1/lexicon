@@ -18,4 +18,4 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/build.js --check
-      - run: node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js
+      - run: node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js scripts/desk.test.js scripts/desk-screen.test.js
