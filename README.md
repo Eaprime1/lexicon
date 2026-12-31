@@ -6,6 +6,8 @@ and seal phrases, alongside its sibling Signum marks.
 [`lexemes.json`](lexemes.json) is the single source of truth. Files in `docs/`
 marked as generated are carbonites: checked copies built from that master.
 The origin records from custos live under `seed/custos/` and are read-only.
+Legacy and archive records (written before anything leaves the active repo)
+live under [`legacy/`](legacy/README.md).
 
 ## Look up a word: `lex`
 
@@ -33,7 +35,9 @@ It writes nothing and needs only Node.js.
 To type just `lex`, add an alias such as
 `alias lex='node ~/lexicon/scripts/lex.js'` to your shell profile, with the
 path to your clone. Tests:
-`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js`.
+`node --test scripts/lex.test.js scripts/lex-screen.test.js scripts/lex-drift.test.js scripts/legacy-branches.test.js`.
+In VS Code, the same checks and these lookups are tasks: see
+[legacy/VSCODE.md](legacy/VSCODE.md).
 
 ## Build and check
 

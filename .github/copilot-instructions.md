@@ -1,7 +1,8 @@
 # Copilot instructions: Eaprime1/lexicon
 
-<!-- Draft carbonite 202612090411 (Pacific). Diamond seed, 1/3 plank.
-     Goes in the repo as .github/copilot-instructions.md, in Eric's seed commit. -->
+<!-- First written 202612090411 (Pacific) for the seed commit. Updated through
+     the ^^^ call form and sigillum (Dec 2026); repository map refreshed
+     202612301836 (Pacific). -->
 
 This repository is the single master of the project's Latin workflow
 vocabulary (Sense 1: the calls, actions, modifiers, nods and seal phrases
@@ -60,3 +61,8 @@ against this master.
 - `proposals/` unratified words, never read by any parser
 - `seed/custos/` origin copies from custos, read-only
 - `scripts/` build and check tools, Node standard library only
+- `legacy/` records written before anything leaves the active repo (old PR
+  branches); never generated, never read by a parser. `legacy/VSCODE.md` is
+  the how-to for working on them
+- `.github/prompts/` Copilot Chat prompt files for the legacy record
+- `.vscode/tasks.json` read-only tasks: checks, lex lookups, branch table
