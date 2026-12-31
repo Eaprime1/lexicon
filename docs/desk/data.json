@@ -1,6 +1,6 @@
 {
   "generated": "Built by scripts/desk.js from lexemes.json, git and GitHub; do not hand-edit.",
-  "stamp": "202612302354",
+  "stamp": "202612302357",
   "master": {
     "version": "1.1.0-candidate",
     "stamp": "202612222302",
@@ -452,25 +452,60 @@
       "owner_only": false
     }
   ],
-  "pulls": [],
-  "pullsNote": "Read from GitHub at 202612302354.",
+  "pulls": [
+    {
+      "number": 17,
+      "title": "Dependabot PRs start as drafts",
+      "author": "Eaprime1",
+      "draft": true,
+      "branch": "chore/dependabot-drafts",
+      "updated": "2026-12-31T07:57:13Z",
+      "url": "https://github.com/Eaprime1/lexicon/pull/17",
+      "cues": [],
+      "state": "no call yet",
+      "ignored": 0
+    },
+    {
+      "number": 16,
+      "title": "Desk: terminal and web views of the work in lexicon",
+      "author": "Eaprime1",
+      "draft": true,
+      "branch": "desk/terminal-and-web-202612302352",
+      "updated": "2026-12-31T07:55:03Z",
+      "url": "https://github.com/Eaprime1/lexicon/pull/16",
+      "cues": [],
+      "state": "no call yet",
+      "ignored": 0
+    }
+  ],
+  "pullsNote": "Read from GitHub at 202612302357.",
   "branches": [
+    {
+      "name": "origin/chore/dependabot-drafts",
+      "remote": true,
+      "tip": "74ea03b",
+      "date": "2026-12-31",
+      "subject": "workflows: Dependabot PRs start as drafts (202612302358)",
+      "ahead": 1,
+      "behind": 0,
+      "base": "origin/main"
+    },
     {
       "name": "origin/chore/node-24",
       "remote": true,
       "tip": "b462d8e",
       "date": "2026-12-31",
       "subject": "check: run on Node 24; Node 20 reached end of life (202612302355)",
-      "ahead": 1,
-      "behind": 0,
+      "ahead": 0,
+      "behind": 3,
       "base": "origin/main"
     },
     {
-      "name": "origin/dependabot/github_actions/actions-0d991c6fca",
+      "name": "origin/desk/terminal-and-web-202612302352",
       "remote": true,
-      "tip": "181199b",
+      "tip": "536c875",
       "date": "2026-12-31",
-      "subject": "actions: bump the actions group with 2 updates",
+      "subject": "desk: terminal and web views of the work in lexicon (202612302355)",
       "ahead": 1,
       "behind": 4,
       "base": "origin/main"
@@ -482,15 +517,15 @@
       "date": "2026-12-31",
       "subject": "emenda: legacy record observatio fixes, add PR 13, correct the branch table (202612301851)",
       "ahead": 0,
-      "behind": 3,
+      "behind": 7,
       "base": "origin/main"
     },
     {
       "name": "origin/main",
       "remote": true,
-      "tip": "b24c823",
+      "tip": "c837e6a",
       "date": "2026-12-30",
-      "subject": "Merge pull request #12 from Eaprime1/legacy/pr-record-202612252305",
+      "subject": "Merge pull request #15 from Eaprime1/chore/node-24",
       "ahead": 0,
       "behind": 0,
       "base": "origin/main"
@@ -502,7 +537,7 @@
       "date": "2026-12-27",
       "subject": "Repo Standard pilot: SECURITY, CODEOWNERS, PR template, Dependabot, STATE, driftwood",
       "ahead": 0,
-      "behind": 5,
+      "behind": 9,
       "base": "origin/main"
     }
   ],
