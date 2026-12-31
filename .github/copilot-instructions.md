@@ -66,3 +66,5 @@ against this master.
   the how-to for working on them
 - `.github/prompts/` Copilot Chat prompt files for the legacy record
 - `.vscode/tasks.json` read-only tasks: checks, lex lookups, branch table
+- `.github/workflows/` `check.yml` (build and tests) and `dependabot-draft.yml`
+  (Dependabot PRs open as drafts)
