@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Dependabot PRs start as drafts: a small workflow turns each one into a draft
+  when it opens, so nothing merges until it is marked ready (202612302358).
 - Run the check workflow on Node 24 (current LTS); Node 20 reached end of life in
   April 2026 (202612302355).
 - Add a VS Code kit for the legacy record: read-only tasks, four Copilot Chat

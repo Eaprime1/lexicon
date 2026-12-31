@@ -1,0 +1,29 @@
+# Dependabot PRs start as drafts.
+# Dependabot has no setting to open a draft, so this turns each of its PRs
+# into a draft as soon as it opens. Nothing merges until the owner marks it
+# ready for review. Stamp 202612302358 (Pacific).
+#
+# Safety: runs on pull_request (not pull_request_target), checks out no code,
+# runs nothing from the PR, and uses only the PR's URL from the event.
+name: Dependabot PRs start as drafts
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  to-draft:
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.draft == false &&
+      github.repository == 'Eaprime1/lexicon'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Turn the Dependabot PR into a draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr ready --undo "$PR_URL"
