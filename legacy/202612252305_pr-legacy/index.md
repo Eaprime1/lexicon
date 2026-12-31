@@ -22,8 +22,12 @@ Copilot prompts that help develop this record.
 
 - 10 pull requests: #1, #2, #3, #4, #6, #7, #8, #9, #10, #11. There is no #5
   on GitHub (not found as a pull request or an issue), so there is nothing to
-  keep for it.
-- 11 branches besides `main`.
+  keep for it. #13 was added on 202612301851, on the owner's ask.
+- 11 branches besides `main` when this record was written. A twelfth,
+  `repo-standard-20261227` (PR #13), appeared on Dec 27; #13 merged on
+  Dec 30 (Pacific) and has its own record, [pr-13.md](pr-13.md). The ten old
+  branches were deleted on GitHub on Dec 27, after this record was written;
+  see [branches.md](branches.md).
 - For each pull request: the description, every commit, every review and
   review comment (the owner's `^^^observatio` notes, Copilot's review, the
   free review bot), the checks, and the diff. Each branch was compared with
@@ -32,7 +36,7 @@ Copilot prompts that help develop this record.
 ## Headline
 
 **Every branch's content is already on `main`.** Ten branches are ancestors
-of `main`. The eleventh, `claude/refresh-parser-seed`, was squash-merged as
+of `main`. The eleventh old branch, `claude/refresh-parser-seed`, was squash-merged as
 51b1152; its three commits are not on `main` by hash, but its final tree is
 identical to 51b1152 (`git diff 51b1152 origin/claude/refresh-parser-seed` is
 empty). Nothing unique would be lost by deleting any branch.
@@ -55,6 +59,7 @@ the reviews and a Restore branch button.
 | 9 | [lex -i, the interactive screen (2 of 4)](pr-09.md) | `lex/interactive` | 2026-12-23 07:18 | 2f6781d |
 | 10 | [lex drift, the carbonite check (3 of 4)](pr-10.md) | `lex/drift` | 2026-12-23 07:18 | 58b46d1 |
 | 11 | [Master to the Dec 2026 rulings; tiers; lex tier (4 of 4)](pr-11.md) | `lex/master-rulings` | 2026-12-23 07:18 | cf12591 |
+| 13 | [Repo Standard pilot](pr-13.md) (added 202612301851) | `repo-standard-20261227` | 2026-12-31 02:48 | b179e7f |
 
 The branch table is in [branches.md](branches.md).
 
@@ -94,6 +99,12 @@ The branch table is in [branches.md](branches.md).
    top and the Dec 9 to 13 lines below in no set order. Newest first, or
    grouped by date, would read better. [S]
 
+10. **`STATE.md` is stale** since #13 merged: it lists #12 and #13 as the open
+    PRs and calls the legacy review done. [S] #13 record.
+11. **Two PR description conventions:** the #13 template and the "three short
+    lines" in `.github/copilot-instructions.md`. Point one to the other. [S]
+12. **The PR template's road differs from the master's road.** [S] #13 record.
+
 ### Words and rulings that wait on the owner
 
 - **Ruled, not yet in the master:** `tabula`, `curator`, `vigila` (the
@@ -107,6 +118,8 @@ The branch table is in [branches.md](branches.md).
 - **Parked custos proposals (about 20 words)** on custos branch
   `claude/latin-lexeme-expansion` were never copied into `proposals/` here.
   [R] state report, plan step 5.
+- **LICENSE:** the only Repo Standard file still missing; the owner's choice.
+  [PR] #13.
 - **No release tag yet.** The setup plan said the owner tags v1.0.0 when
   ready; no tag exists, and the master now reads 1.1.0-candidate. Tagging is
   the owner's. [PR] #1 description (original prompt); [S] the reminder.

@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// legacy-branches: for each remote branch, say whether its content is on main.
+// legacy-branches: for each remote branch, say whether its content is on main
+// or in main's history (a squash merge whose files main later changed counts:
+// nothing is lost, because main's history still holds them).
 // Read-only: runs git, prints a Markdown table, writes nothing.
 // Usage: node scripts/legacy-branches.js [base]   (base defaults to origin/main)
 // Run `git fetch origin --prune` first so the remote branches are current.
@@ -17,7 +19,7 @@ function git(args) {
 function classify({ ahead, treeOnBase }) {
   if (ahead === 0) return { onBase: true, how: 'Ancestor of the base' };
   if (treeOnBase) {
-    return { onBase: true, how: `${ahead} commit(s) not on the base by hash; tip tree matches a base commit (squash merge)` };
+    return { onBase: true, how: `${ahead} commit(s) not on the base by hash; tip tree matches a commit in the base's history (squash merge)` };
   }
   return { onBase: false, how: `${ahead} commit(s) not on the base; content differs. Review before deleting` };
 }
@@ -37,7 +39,7 @@ function main() {
   });
   console.log(`Branches compared with ${base} at ${git(['rev-parse', '--short', base])}`);
   console.log('');
-  console.log('| Branch | Tip | Commits not on base | Content on base | How |');
+  console.log('| Branch | Tip | Commits not on base | Content on base or in its history | How |');
   console.log('| --- | --- | --- | --- | --- |');
   for (const row of rows) console.log(row);
 }

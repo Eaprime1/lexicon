@@ -20,10 +20,19 @@ owner's, after this record is sealed.
 | `lex/drift` | #10 | 0 | Safe after seal | Ancestor of `main` |
 | `lex/master-rulings` | #11 | 0 | Safe after seal | Ancestor of `main` |
 | `legacy/pr-record-202612252305` | #12 (this record) | 2 | Keep until merged | Holds this record and the VS Code kit |
-| `repo-standard-20261227` | #13, open | 1 | Keep until #13 closes | Created after this record was written (Dec 27): SECURITY, CODEOWNERS, PR template, Dependabot, STATE, driftwood. Not reviewed here; give it its own record when #13 closes |
+| `repo-standard-20261227` | #13 | 0 | Safe after seal | Created Dec 27, merged Dec 30 (Pacific) as b179e7f; ancestor of `main`. Record: [pr-13.md](pr-13.md) |
+| `dependabot/github_actions/actions-0d991c6fca` | #14, open | 1 | Keep until #14 closes | Dependabot's first PR (from #13's `dependabot.yml`): bumps the two pinned actions. Not reviewed here |
 | `main` | | | Keep | The master |
 
 No old branch needs to be kept for its content.
 
-Refreshed 202612301836 (Pacific) with `node scripts/legacy-branches.js`; the
-ten old branches still read the same.
+~~Refreshed 202612301836 (Pacific) with `node scripts/legacy-branches.js`; the
+ten old branches still read the same.~~ Correction 202612301851: that run read
+stale local copies of the branches (fetched without `--prune`). Checked with
+`git ls-remote` on GitHub: **the ten old branches were already deleted, on
+Dec 27** (per `STATE.md` from #13), after this record was written on Dec 25.
+Their pull requests still keep the commits under `refs/pull/<n>/head`. The
+rows above are kept as the record of what each branch held. Branches on GitHub
+at 202612301851: `main`, `legacy/pr-record-202612252305` (#12),
+`repo-standard-20261227` (#13, merged) and
+`dependabot/github_actions/actions-0d991c6fca` (#14).

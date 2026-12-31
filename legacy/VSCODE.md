@@ -36,7 +36,7 @@ work on one PR at a time.
    `git checkout legacy/pr-record-202612252305`.
 2. Run `lexicon: check`. Everything should pass before you start.
 3. Run `legacy: branch table`. Compare its output with `branches.md`. A branch
-   that shows **No** under "Content on base" needs a look before anything else.
+   that shows **No** under "Content on base or in its history" needs a look before anything else.
 4. Work through the PRs in `index.md`'s table, one at a time:
    open the record with `legacy: open a PR record`, then run
    `/legacy-review-pr` with that number to deepen it. Read what Copilot
@@ -48,6 +48,10 @@ work on one PR at a time.
    following `branches.md`.
 
 ## Good to know
+
+- The ten old branches were deleted on GitHub on Dec 27. The "compare one
+  branch with main" task still lists them, so those choices will fail; the
+  branch table task reads GitHub live and is not affected.
 
 - The tasks use `git`, `node` and, for the two "open" tasks, the `code`
   command. If `code` is not on your path, use Ctrl+P and type the file name.

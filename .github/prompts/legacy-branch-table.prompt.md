@@ -10,8 +10,8 @@ description: 'Rebuild the legacy branch table from git'
    per branch with its PR number, commits not on main, a recommendation and the
    reason.
 3. Recommendation rules:
-   - Content on main and its PR merged or closed: **Safe after seal**.
-   - Content not on main: **Keep**, and say what is on the branch
+   - Content on main or in its history, and its PR merged or closed: **Safe after seal**.
+   - Content not on main or in its history: **Keep**, and say what is on the branch
      (`git log --oneline origin/main..origin/<branch>`).
    - A branch with an open PR: **Keep until that PR closes**.
 4. Add `Refreshed YYYYMMDDHHMM (Pacific)` under the title.
