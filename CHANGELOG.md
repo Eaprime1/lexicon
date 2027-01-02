@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `peractum` as a `^^^` trigger: the task close-out call, one last pass for
+  what got missed, what needs ideas and what to improve next time, before a task
+  is marked complete (owner's ruling 202701012004). The custos parser does not
+  read it yet.
 - Run the check workflow on Node 24 (current LTS); Node 20 reached end of life in
   April 2026 (202612302355).
 - Add a VS Code kit for the legacy record: read-only tasks, four Copilot Chat

@@ -1,6 +1,6 @@
 GENERATED FROM lexemes.json. DO NOT HAND-EDIT.
 LATIN WORKFLOW QUICK REFERENCE
-version 1.1.0-candidate · custody stamp 202612222302
+version 1.1.0-candidate · custody stamp 202701012006
 ------------------------------------------------------------
 
 HOW TO CALL
@@ -8,7 +8,7 @@ HOW TO CALL
   ^^^probatio                     everyone
   ^^^probatio claude              one contributor, named last
   ^^^observatio ultima claude     modifiers sit between the word and the name
-  Triggers: probatio renovata sigillum recensio observatio. Names: claude gemini chatgpt perplexity
+  Triggers: probatio renovata sigillum recensio observatio peractum. Names: claude gemini chatgpt perplexity
   Start of a line; not in quotes or code. One, two or four carets are not a call.
   Legacy form retained by the parser: legacy at-sign form (Claude only)
 
@@ -26,6 +26,7 @@ ACTIONS (the work)
   sustine                A reserved action that currently sets no label and does not stop the seal.
   inspectio              The oversight observer's review: re-check claims, score M1 to M8, and report flags or inspected.
   observatio             Names the observation record left by an inspectio review.
+  peractum               The task close-out call: one last pass before a task is marked complete, for what got missed, what needs ideas, and what to improve in the next iteration (owner's ruling 202701012004).
   coniunctio             The owner's merge call, after gates are checked and any concern is ruled.
   sigillum               The seal word: the owner seals the package after a clear probatio (owner's ruling 202612120153). ^^^sigillum seals since custos #560, with finalize alone on its own line as the backup.
 
@@ -95,6 +96,7 @@ OLD CARET NAMES (dated markers, not live names)
 
 WORDS NOT READ BY THE SEEDED PARSER
   inspectio
+  peractum
   coniunctio
   annuit
   ratihabitio

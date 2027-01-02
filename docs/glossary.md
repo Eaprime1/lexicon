@@ -2,7 +2,7 @@
 
 # Lexicon glossary
 
-Version: 1.1.0-candidate · custody stamp: 202612222302
+Version: 1.1.0-candidate · custody stamp: 202701012006
 
 This master records the vocabulary and its project job. A dictionary sense marked unconfirmed
 has not been verified from a cited external source.
@@ -178,6 +178,14 @@ has not been verified from a cited external source.
 - Job: Names the observation record left by an inspectio review.
 - Parser: yes; owner only: no; scope: global.
 - Since: 2026-11-12; source: `seed/custos/docs/latin-workflow-v2.md`.
+
+### peractum
+
+- Kind: action; mark: L; status: words-only.
+- Latin: Carried through, completed; Latin peractum, from peragere. The short form of iter peractum, the journey completed.
+- Job: The task close-out call: one last pass before a task is marked complete, for what got missed, what needs ideas, and what to improve in the next iteration (owner's ruling 202701012004).
+- Parser: no; owner only: no; scope: global.
+- Since: 2027-01-01; source: `owner's ruling, main chat, 202701012004`.
 
 ### coniunctio
 

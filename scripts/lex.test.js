@@ -149,3 +149,12 @@ test('every word in the real master can be looked up', () => {
   assert.deepEqual(master.tiers.map((tier) => tier.tier), [2, 3, 5, 7]);
   assert.equal(run(['tier'], master).code, 0);
 });
+
+test('peractum is in the real master as a ^^^ trigger (ruling 202701012004)', () => {
+  const master = readJson(masterPath);
+  const found = findEntry(master, 'peractum');
+  assert.ok(found, 'peractum has an entry');
+  assert.equal(found.kind, 'action');
+  assert.ok(master.notation.triggers.includes('peractum'), 'peractum is a trigger');
+  assert.equal(found.parser, false, 'the seeded custos parser does not read it yet');
+});
